@@ -1,0 +1,8 @@
+{
+  "real_qwen_tev1_comparison": "pass",
+  "shadow_optout_no_release": "pass",
+  "actual_scores_and_timing": "pass",
+  "benchmark_disclosed": "pass",
+  "mobile_no_overflow": "pass",
+  "page_errors": []
+}

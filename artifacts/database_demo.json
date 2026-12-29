@@ -1,0 +1,136 @@
+{
+  "schedule": [
+    [
+      "T1",
+      "09:00",
+      "WL-W01",
+      "W01",
+      "waitlist_booked"
+    ],
+    [
+      "T1",
+      "11:00",
+      "WL-W02",
+      "W02",
+      "waitlist_booked"
+    ],
+    [
+      "T1",
+      "14:00",
+      "V07",
+      "C07",
+      "held"
+    ],
+    [
+      "T1",
+      "16:00",
+      "V10",
+      "C10",
+      "confirmed"
+    ],
+    [
+      "T2",
+      "09:00",
+      "V02",
+      "C02",
+      "confirmed"
+    ],
+    [
+      "T2",
+      "11:00",
+      "V05",
+      "C05",
+      "held"
+    ],
+    [
+      "T2",
+      "14:00",
+      "V08",
+      "C08",
+      "confirmed"
+    ],
+    [
+      "T2",
+      "16:00",
+      "V04",
+      "C04",
+      "confirmed"
+    ],
+    [
+      "T3",
+      "09:00",
+      "V03",
+      "C03",
+      "held"
+    ],
+    [
+      "T3",
+      "11:00",
+      "V06",
+      "C06",
+      "held"
+    ],
+    [
+      "T3",
+      "14:00",
+      "V09",
+      "C09",
+      "held"
+    ]
+  ],
+  "human_cases": [
+    {
+      "_id": "01_invalid",
+      "reason": "No valid confirmation; retain reservation pending human review."
+    },
+    {
+      "_id": "02_no_answer",
+      "reason": "No valid confirmation; retain reservation pending human review."
+    },
+    {
+      "_id": "03_contradiction",
+      "reason": "Confirmation conflicts with availability; clarify before changing booking."
+    },
+    {
+      "_id": "04_ambiguous",
+      "reason": "Missing or ambiguous issue, landmark or time; clarify."
+    },
+    {
+      "_id": "05_full",
+      "reason": "Requested time is full; preserve existing booking pending human review."
+    },
+    {
+      "_id": "06_urgent",
+      "reason": "Potential safety issue; urgent human handoff, no autonomous dispatch."
+    },
+    {
+      "_id": "07_unknown_price",
+      "reason": "Question not covered by approved FAQ; no invented price."
+    },
+    {
+      "_id": "08_optout",
+      "reason": "Opt-out recorded; stop automated calls and ask a human to resolve visit."
+    },
+    {
+      "_id": "batch_03",
+      "reason": "No valid confirmation; retain reservation pending human review."
+    },
+    {
+      "_id": "batch_05",
+      "reason": "No valid confirmation; retain reservation pending human review."
+    },
+    {
+      "_id": "batch_06",
+      "reason": "Opt-out recorded; stop automated calls and ask a human to resolve visit."
+    },
+    {
+      "_id": "batch_07",
+      "reason": "Potential safety issue; urgent human handoff, no autonomous dispatch."
+    },
+    {
+      "_id": "batch_09",
+      "reason": "Missing or ambiguous issue, landmark or time; clarify."
+    }
+  ],
+  "pending_outbox": 0
+}

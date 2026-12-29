@@ -1,0 +1,52 @@
+{
+  "_id": "03_contradiction",
+  "answer": null,
+  "case_id": "03_contradiction",
+  "decision": "human",
+  "details": {
+    "urgent": false,
+    "opt_out": false,
+    "problem": null,
+    "landmark": null,
+    "question": null,
+    "ambiguous": false,
+    "contradiction": true,
+    "requested_slot": null
+  },
+  "events": [
+    {
+      "node": "calling",
+      "choice": "1",
+      "status": "confirmed"
+    },
+    {
+      "node": "detail",
+      "faq_id": null,
+      "details": {
+        "urgent": false,
+        "opt_out": false,
+        "problem": null,
+        "landmark": null,
+        "question": null,
+        "ambiguous": false,
+        "contradiction": true,
+        "requested_slot": null
+      }
+    },
+    {
+      "node": "decision",
+      "action": "human",
+      "reason": "Confirmation conflicts with availability; clarify before changing booking."
+    },
+    {
+      "node": "human_handoff",
+      "queued": true,
+      "reason": "Confirmation conflicts with availability; clarify before changing booking."
+    }
+  ],
+  "faq_id": null,
+  "human": true,
+  "reason": "Confirmation conflicts with availability; clarify before changing booking.",
+  "reply": "Actually, I will not be home",
+  "visit_id": "V01"
+}

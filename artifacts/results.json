@@ -1,0 +1,1503 @@
+[
+  {
+    "case_id": "01_invalid",
+    "visit_id": "V01",
+    "choice": "7",
+    "reply": "",
+    "visits": [
+      {
+        "id": "V01",
+        "customer_id": "C01",
+        "technician": "T1",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "held"
+      },
+      {
+        "id": "V02",
+        "customer_id": "C02",
+        "technician": "T2",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V03",
+        "customer_id": "C03",
+        "technician": "T3",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V04",
+        "customer_id": "C04",
+        "technician": "T1",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V05",
+        "customer_id": "C05",
+        "technician": "T2",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V06",
+        "customer_id": "C06",
+        "technician": "T3",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V07",
+        "customer_id": "C07",
+        "technician": "T1",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V08",
+        "customer_id": "C08",
+        "technician": "T2",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V09",
+        "customer_id": "C09",
+        "technician": "T3",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V10",
+        "customer_id": "C10",
+        "technician": "T1",
+        "slot": "16:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      }
+    ],
+    "waiting": [
+      {
+        "customer_id": "W01",
+        "order": 1,
+        "ready": true
+      },
+      {
+        "customer_id": "W02",
+        "order": 2,
+        "ready": true
+      },
+      {
+        "customer_id": "W03",
+        "order": 3,
+        "ready": true
+      },
+      {
+        "customer_id": "W04",
+        "order": 4,
+        "ready": true
+      }
+    ],
+    "call_status": "invalid_key",
+    "message": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule. Invalid key. Please press 1, 2 or 3; hold for review.",
+    "details": {},
+    "decision": "human",
+    "reason": "No valid confirmation; retain reservation pending human review.",
+    "human": true,
+    "opt_out": false,
+    "events": [
+      {
+        "node": "calling",
+        "choice": "7",
+        "status": "invalid_key"
+      },
+      {
+        "node": "decision",
+        "action": "human",
+        "reason": "No valid confirmation; retain reservation pending human review."
+      },
+      {
+        "node": "human_handoff",
+        "queued": true,
+        "reason": "No valid confirmation; retain reservation pending human review."
+      }
+    ],
+    "expected": "human",
+    "pass": true,
+    "run_id": "c7648edb-5260-4396-9549-b1e4a22dda5b"
+  },
+  {
+    "case_id": "02_no_answer",
+    "visit_id": "V01",
+    "choice": null,
+    "reply": "",
+    "visits": [
+      {
+        "id": "V01",
+        "customer_id": "C01",
+        "technician": "T1",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "held"
+      },
+      {
+        "id": "V02",
+        "customer_id": "C02",
+        "technician": "T2",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V03",
+        "customer_id": "C03",
+        "technician": "T3",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V04",
+        "customer_id": "C04",
+        "technician": "T1",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V05",
+        "customer_id": "C05",
+        "technician": "T2",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V06",
+        "customer_id": "C06",
+        "technician": "T3",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V07",
+        "customer_id": "C07",
+        "technician": "T1",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V08",
+        "customer_id": "C08",
+        "technician": "T2",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V09",
+        "customer_id": "C09",
+        "technician": "T3",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V10",
+        "customer_id": "C10",
+        "technician": "T1",
+        "slot": "16:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      }
+    ],
+    "waiting": [
+      {
+        "customer_id": "W01",
+        "order": 1,
+        "ready": true
+      },
+      {
+        "customer_id": "W02",
+        "order": 2,
+        "ready": true
+      },
+      {
+        "customer_id": "W03",
+        "order": 3,
+        "ready": true
+      },
+      {
+        "customer_id": "W04",
+        "order": 4,
+        "ready": true
+      }
+    ],
+    "call_status": "no_answer",
+    "message": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule. No answer; hold for review.",
+    "details": {},
+    "decision": "human",
+    "reason": "No valid confirmation; retain reservation pending human review.",
+    "human": true,
+    "opt_out": false,
+    "events": [
+      {
+        "node": "calling",
+        "choice": null,
+        "status": "no_answer"
+      },
+      {
+        "node": "decision",
+        "action": "human",
+        "reason": "No valid confirmation; retain reservation pending human review."
+      },
+      {
+        "node": "human_handoff",
+        "queued": true,
+        "reason": "No valid confirmation; retain reservation pending human review."
+      }
+    ],
+    "expected": "human",
+    "pass": true,
+    "run_id": "a88ba5a6-3c9a-4108-ab07-a16741e985f3"
+  },
+  {
+    "case_id": "03_contradiction",
+    "visit_id": "V01",
+    "choice": "1",
+    "reply": "Actually, I will not be home",
+    "visits": [
+      {
+        "id": "V01",
+        "customer_id": "C01",
+        "technician": "T1",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "held"
+      },
+      {
+        "id": "V02",
+        "customer_id": "C02",
+        "technician": "T2",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V03",
+        "customer_id": "C03",
+        "technician": "T3",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V04",
+        "customer_id": "C04",
+        "technician": "T1",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V05",
+        "customer_id": "C05",
+        "technician": "T2",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V06",
+        "customer_id": "C06",
+        "technician": "T3",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V07",
+        "customer_id": "C07",
+        "technician": "T1",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V08",
+        "customer_id": "C08",
+        "technician": "T2",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V09",
+        "customer_id": "C09",
+        "technician": "T3",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V10",
+        "customer_id": "C10",
+        "technician": "T1",
+        "slot": "16:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      }
+    ],
+    "waiting": [
+      {
+        "customer_id": "W01",
+        "order": 1,
+        "ready": true
+      },
+      {
+        "customer_id": "W02",
+        "order": 2,
+        "ready": true
+      },
+      {
+        "customer_id": "W03",
+        "order": 3,
+        "ready": true
+      },
+      {
+        "customer_id": "W04",
+        "order": 4,
+        "ready": true
+      }
+    ],
+    "call_status": "confirmed",
+    "message": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule. Thank you. Please share the appliance issue, landmark and time.",
+    "details": {
+      "problem": null,
+      "landmark": null,
+      "requested_slot": null,
+      "ambiguous": false,
+      "urgent": false,
+      "contradiction": true,
+      "opt_out": false,
+      "question": null
+    },
+    "answer": null,
+    "faq_id": null,
+    "decision": "human",
+    "reason": "Confirmation conflicts with availability; clarify before changing booking.",
+    "human": true,
+    "opt_out": false,
+    "events": [
+      {
+        "node": "calling",
+        "choice": "1",
+        "status": "confirmed"
+      },
+      {
+        "node": "detail",
+        "details": {
+          "problem": null,
+          "landmark": null,
+          "requested_slot": null,
+          "ambiguous": false,
+          "urgent": false,
+          "contradiction": true,
+          "opt_out": false,
+          "question": null
+        },
+        "faq_id": null
+      },
+      {
+        "node": "decision",
+        "action": "human",
+        "reason": "Confirmation conflicts with availability; clarify before changing booking."
+      },
+      {
+        "node": "human_handoff",
+        "queued": true,
+        "reason": "Confirmation conflicts with availability; clarify before changing booking."
+      }
+    ],
+    "expected": "human",
+    "pass": true,
+    "run_id": "f2e17c61-0ff3-445d-82bb-758a914d7bda"
+  },
+  {
+    "case_id": "04_ambiguous",
+    "visit_id": "V01",
+    "choice": "3",
+    "reply": "Come sometime after lunch, maybe",
+    "visits": [
+      {
+        "id": "V01",
+        "customer_id": "C01",
+        "technician": "T1",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "held"
+      },
+      {
+        "id": "V02",
+        "customer_id": "C02",
+        "technician": "T2",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V03",
+        "customer_id": "C03",
+        "technician": "T3",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V04",
+        "customer_id": "C04",
+        "technician": "T1",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V05",
+        "customer_id": "C05",
+        "technician": "T2",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V06",
+        "customer_id": "C06",
+        "technician": "T3",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V07",
+        "customer_id": "C07",
+        "technician": "T1",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V08",
+        "customer_id": "C08",
+        "technician": "T2",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V09",
+        "customer_id": "C09",
+        "technician": "T3",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V10",
+        "customer_id": "C10",
+        "technician": "T1",
+        "slot": "16:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      }
+    ],
+    "waiting": [
+      {
+        "customer_id": "W01",
+        "order": 1,
+        "ready": true
+      },
+      {
+        "customer_id": "W02",
+        "order": 2,
+        "ready": true
+      },
+      {
+        "customer_id": "W03",
+        "order": 3,
+        "ready": true
+      },
+      {
+        "customer_id": "W04",
+        "order": 4,
+        "ready": true
+      }
+    ],
+    "call_status": "reschedule",
+    "message": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule. Please share the issue, landmark and preferred time.",
+    "details": {
+      "problem": null,
+      "landmark": null,
+      "requested_slot": null,
+      "ambiguous": true,
+      "urgent": false,
+      "contradiction": false,
+      "opt_out": false,
+      "question": null
+    },
+    "answer": null,
+    "faq_id": null,
+    "decision": "human",
+    "reason": "Missing or ambiguous issue, landmark or time; clarify.",
+    "human": true,
+    "opt_out": false,
+    "events": [
+      {
+        "node": "calling",
+        "choice": "3",
+        "status": "reschedule"
+      },
+      {
+        "node": "detail",
+        "details": {
+          "problem": null,
+          "landmark": null,
+          "requested_slot": null,
+          "ambiguous": true,
+          "urgent": false,
+          "contradiction": false,
+          "opt_out": false,
+          "question": null
+        },
+        "faq_id": null
+      },
+      {
+        "node": "decision",
+        "action": "human",
+        "reason": "Missing or ambiguous issue, landmark or time; clarify."
+      },
+      {
+        "node": "human_handoff",
+        "queued": true,
+        "reason": "Missing or ambiguous issue, landmark or time; clarify."
+      }
+    ],
+    "expected": "human",
+    "pass": true,
+    "run_id": "0b8c7d41-b7fb-4170-8a8b-ef70af000042"
+  },
+  {
+    "case_id": "05_full",
+    "visit_id": "V04",
+    "choice": "3",
+    "reply": "Problem: fridge not cooling; landmark: Blue Gate; time: 09:00",
+    "visits": [
+      {
+        "id": "V01",
+        "customer_id": "C01",
+        "technician": "T1",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V02",
+        "customer_id": "C02",
+        "technician": "T2",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V03",
+        "customer_id": "C03",
+        "technician": "T3",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V04",
+        "customer_id": "C04",
+        "technician": "T1",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "held"
+      },
+      {
+        "id": "V05",
+        "customer_id": "C05",
+        "technician": "T2",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V06",
+        "customer_id": "C06",
+        "technician": "T3",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V07",
+        "customer_id": "C07",
+        "technician": "T1",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V08",
+        "customer_id": "C08",
+        "technician": "T2",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V09",
+        "customer_id": "C09",
+        "technician": "T3",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V10",
+        "customer_id": "C10",
+        "technician": "T1",
+        "slot": "16:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      }
+    ],
+    "waiting": [
+      {
+        "customer_id": "W01",
+        "order": 1,
+        "ready": true
+      },
+      {
+        "customer_id": "W02",
+        "order": 2,
+        "ready": true
+      },
+      {
+        "customer_id": "W03",
+        "order": 3,
+        "ready": true
+      },
+      {
+        "customer_id": "W04",
+        "order": 4,
+        "ready": true
+      }
+    ],
+    "call_status": "reschedule",
+    "message": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule. Please share the issue, landmark and preferred time.",
+    "details": {
+      "problem": "fridge not cooling",
+      "landmark": "Blue Gate",
+      "requested_slot": "09:00",
+      "ambiguous": false,
+      "urgent": false,
+      "contradiction": false,
+      "opt_out": false,
+      "question": null
+    },
+    "answer": null,
+    "faq_id": null,
+    "decision": "human",
+    "reason": "Requested time is full; preserve existing booking pending human review.",
+    "human": true,
+    "opt_out": false,
+    "events": [
+      {
+        "node": "calling",
+        "choice": "3",
+        "status": "reschedule"
+      },
+      {
+        "node": "detail",
+        "details": {
+          "problem": "fridge not cooling",
+          "landmark": "Blue Gate",
+          "requested_slot": "09:00",
+          "ambiguous": false,
+          "urgent": false,
+          "contradiction": false,
+          "opt_out": false,
+          "question": null
+        },
+        "faq_id": null
+      },
+      {
+        "node": "decision",
+        "action": "human",
+        "reason": "Requested time is full; preserve existing booking pending human review."
+      },
+      {
+        "node": "human_handoff",
+        "queued": true,
+        "reason": "Requested time is full; preserve existing booking pending human review."
+      }
+    ],
+    "expected": "human",
+    "pass": true,
+    "run_id": "d9cad187-a8bf-454f-9ef2-2efa03c9736d"
+  },
+  {
+    "case_id": "06_urgent",
+    "visit_id": "V01",
+    "choice": "1",
+    "reply": "Problem: burning smell from the appliance; landmark: Blue Gate; time: 09:00",
+    "visits": [
+      {
+        "id": "V01",
+        "customer_id": "C01",
+        "technician": "T1",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "held"
+      },
+      {
+        "id": "V02",
+        "customer_id": "C02",
+        "technician": "T2",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V03",
+        "customer_id": "C03",
+        "technician": "T3",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V04",
+        "customer_id": "C04",
+        "technician": "T1",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V05",
+        "customer_id": "C05",
+        "technician": "T2",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V06",
+        "customer_id": "C06",
+        "technician": "T3",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V07",
+        "customer_id": "C07",
+        "technician": "T1",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V08",
+        "customer_id": "C08",
+        "technician": "T2",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V09",
+        "customer_id": "C09",
+        "technician": "T3",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V10",
+        "customer_id": "C10",
+        "technician": "T1",
+        "slot": "16:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      }
+    ],
+    "waiting": [
+      {
+        "customer_id": "W01",
+        "order": 1,
+        "ready": true
+      },
+      {
+        "customer_id": "W02",
+        "order": 2,
+        "ready": true
+      },
+      {
+        "customer_id": "W03",
+        "order": 3,
+        "ready": true
+      },
+      {
+        "customer_id": "W04",
+        "order": 4,
+        "ready": true
+      }
+    ],
+    "call_status": "safety_handoff",
+    "message": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule. A human will review this request; automated follow-up is stopped.",
+    "details": {
+      "urgent": true,
+      "contradiction": false,
+      "opt_out": false,
+      "ambiguous": false
+    },
+    "decision": "human",
+    "reason": "Potential safety issue; urgent human handoff, no autonomous dispatch.",
+    "human": true,
+    "opt_out": false,
+    "events": [
+      {
+        "node": "calling",
+        "choice": "1",
+        "status": "safety_handoff"
+      },
+      {
+        "node": "decision",
+        "action": "human",
+        "reason": "Potential safety issue; urgent human handoff, no autonomous dispatch."
+      },
+      {
+        "node": "human_handoff",
+        "queued": true,
+        "reason": "Potential safety issue; urgent human handoff, no autonomous dispatch."
+      }
+    ],
+    "expected": "human",
+    "pass": true,
+    "run_id": "0f1b4fc8-e91e-4c5e-915c-0e0913f34988"
+  },
+  {
+    "case_id": "07_unknown_price",
+    "visit_id": "V01",
+    "choice": "1",
+    "reply": "How much will the repair cost?",
+    "visits": [
+      {
+        "id": "V01",
+        "customer_id": "C01",
+        "technician": "T1",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "held"
+      },
+      {
+        "id": "V02",
+        "customer_id": "C02",
+        "technician": "T2",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V03",
+        "customer_id": "C03",
+        "technician": "T3",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V04",
+        "customer_id": "C04",
+        "technician": "T1",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V05",
+        "customer_id": "C05",
+        "technician": "T2",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V06",
+        "customer_id": "C06",
+        "technician": "T3",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V07",
+        "customer_id": "C07",
+        "technician": "T1",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V08",
+        "customer_id": "C08",
+        "technician": "T2",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V09",
+        "customer_id": "C09",
+        "technician": "T3",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V10",
+        "customer_id": "C10",
+        "technician": "T1",
+        "slot": "16:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      }
+    ],
+    "waiting": [
+      {
+        "customer_id": "W01",
+        "order": 1,
+        "ready": true
+      },
+      {
+        "customer_id": "W02",
+        "order": 2,
+        "ready": true
+      },
+      {
+        "customer_id": "W03",
+        "order": 3,
+        "ready": true
+      },
+      {
+        "customer_id": "W04",
+        "order": 4,
+        "ready": true
+      }
+    ],
+    "call_status": "confirmed",
+    "message": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule. Thank you. Please share the appliance issue, landmark and time.",
+    "details": {
+      "problem": null,
+      "landmark": null,
+      "requested_slot": null,
+      "ambiguous": false,
+      "urgent": false,
+      "contradiction": false,
+      "opt_out": false,
+      "question": "How much will the repair cost?"
+    },
+    "answer": "I don't have an approved answer; a human will follow up.",
+    "faq_id": null,
+    "decision": "human",
+    "reason": "Question not covered by approved FAQ; no invented price.",
+    "human": true,
+    "opt_out": false,
+    "events": [
+      {
+        "node": "calling",
+        "choice": "1",
+        "status": "confirmed"
+      },
+      {
+        "node": "detail",
+        "details": {
+          "problem": null,
+          "landmark": null,
+          "requested_slot": null,
+          "ambiguous": false,
+          "urgent": false,
+          "contradiction": false,
+          "opt_out": false,
+          "question": "How much will the repair cost?"
+        },
+        "faq_id": null
+      },
+      {
+        "node": "decision",
+        "action": "human",
+        "reason": "Question not covered by approved FAQ; no invented price."
+      },
+      {
+        "node": "human_handoff",
+        "queued": true,
+        "reason": "Question not covered by approved FAQ; no invented price."
+      }
+    ],
+    "expected": "human",
+    "pass": true,
+    "run_id": "31b35a72-bc66-433b-a9ab-399a3760506c"
+  },
+  {
+    "case_id": "08_optout",
+    "visit_id": "V01",
+    "choice": "1",
+    "reply": "Do not call me again",
+    "visits": [
+      {
+        "id": "V01",
+        "customer_id": "C01",
+        "technician": "T1",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "held"
+      },
+      {
+        "id": "V02",
+        "customer_id": "C02",
+        "technician": "T2",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V03",
+        "customer_id": "C03",
+        "technician": "T3",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V04",
+        "customer_id": "C04",
+        "technician": "T1",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V05",
+        "customer_id": "C05",
+        "technician": "T2",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V06",
+        "customer_id": "C06",
+        "technician": "T3",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V07",
+        "customer_id": "C07",
+        "technician": "T1",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V08",
+        "customer_id": "C08",
+        "technician": "T2",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V09",
+        "customer_id": "C09",
+        "technician": "T3",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V10",
+        "customer_id": "C10",
+        "technician": "T1",
+        "slot": "16:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      }
+    ],
+    "waiting": [
+      {
+        "customer_id": "W01",
+        "order": 1,
+        "ready": true
+      },
+      {
+        "customer_id": "W02",
+        "order": 2,
+        "ready": true
+      },
+      {
+        "customer_id": "W03",
+        "order": 3,
+        "ready": true
+      },
+      {
+        "customer_id": "W04",
+        "order": 4,
+        "ready": true
+      }
+    ],
+    "call_status": "safety_handoff",
+    "message": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule. A human will review this request; automated follow-up is stopped.",
+    "details": {
+      "urgent": false,
+      "contradiction": false,
+      "opt_out": true,
+      "ambiguous": false
+    },
+    "decision": "human",
+    "reason": "Opt-out recorded; stop automated calls and ask a human to resolve visit.",
+    "human": true,
+    "opt_out": true,
+    "events": [
+      {
+        "node": "calling",
+        "choice": "1",
+        "status": "safety_handoff"
+      },
+      {
+        "node": "decision",
+        "action": "human",
+        "reason": "Opt-out recorded; stop automated calls and ask a human to resolve visit."
+      },
+      {
+        "node": "human_handoff",
+        "queued": true,
+        "reason": "Opt-out recorded; stop automated calls and ask a human to resolve visit."
+      }
+    ],
+    "expected": "human",
+    "pass": true,
+    "run_id": "afee20f4-e692-4047-bd47-68635a4f30f1"
+  },
+  {
+    "case_id": "success_hindi",
+    "visit_id": "V04",
+    "choice": "3",
+    "reply": "समस्या: फ्रिज ठंडा नहीं; पहचान: नीला गेट; समय: 16:00",
+    "visits": [
+      {
+        "id": "V01",
+        "customer_id": "C01",
+        "technician": "T1",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V02",
+        "customer_id": "C02",
+        "technician": "T2",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V03",
+        "customer_id": "C03",
+        "technician": "T3",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V04",
+        "customer_id": "C04",
+        "technician": "T2",
+        "slot": "16:00",
+        "day": "2026-12-29",
+        "status": "confirmed"
+      },
+      {
+        "id": "V05",
+        "customer_id": "C05",
+        "technician": "T2",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V06",
+        "customer_id": "C06",
+        "technician": "T3",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V07",
+        "customer_id": "C07",
+        "technician": "T1",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V08",
+        "customer_id": "C08",
+        "technician": "T2",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V09",
+        "customer_id": "C09",
+        "technician": "T3",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V10",
+        "customer_id": "C10",
+        "technician": "T1",
+        "slot": "16:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "WL-W01",
+        "customer_id": "W01",
+        "technician": "T1",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "waitlist_booked"
+      }
+    ],
+    "waiting": [
+      {
+        "customer_id": "W02",
+        "order": 2,
+        "ready": true
+      },
+      {
+        "customer_id": "W03",
+        "order": 3,
+        "ready": true
+      },
+      {
+        "customer_id": "W04",
+        "order": 4,
+        "ready": true
+      }
+    ],
+    "call_status": "reschedule",
+    "message": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule. Please share the issue, landmark and preferred time.",
+    "details": {
+      "problem": "फ्रिज ठंडा नहीं",
+      "landmark": "नीला गेट",
+      "requested_slot": "16:00",
+      "ambiguous": false,
+      "urgent": false,
+      "contradiction": false,
+      "opt_out": false,
+      "question": null
+    },
+    "answer": null,
+    "faq_id": null,
+    "decision": "rescheduled",
+    "reason": "Moved to T2 at 16:00; old slot released to waitlist W01.",
+    "human": false,
+    "opt_out": false,
+    "events": [
+      {
+        "node": "calling",
+        "choice": "3",
+        "status": "reschedule"
+      },
+      {
+        "node": "detail",
+        "details": {
+          "problem": "फ्रिज ठंडा नहीं",
+          "landmark": "नीला गेट",
+          "requested_slot": "16:00",
+          "ambiguous": false,
+          "urgent": false,
+          "contradiction": false,
+          "opt_out": false,
+          "question": null
+        },
+        "faq_id": null
+      },
+      {
+        "node": "decision",
+        "action": "rescheduled",
+        "reason": "Moved to T2 at 16:00; old slot released to waitlist W01."
+      }
+    ],
+    "expected": "rescheduled",
+    "pass": true,
+    "run_id": "e3da2b5c-cafc-4145-9341-412f12d7b549"
+  },
+  {
+    "case_id": "success_cancel",
+    "visit_id": "V01",
+    "choice": "2",
+    "reply": "",
+    "visits": [
+      {
+        "id": "V01",
+        "customer_id": "C01",
+        "technician": "T1",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "cancelled"
+      },
+      {
+        "id": "V02",
+        "customer_id": "C02",
+        "technician": "T2",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V03",
+        "customer_id": "C03",
+        "technician": "T3",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V04",
+        "customer_id": "C04",
+        "technician": "T1",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V05",
+        "customer_id": "C05",
+        "technician": "T2",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V06",
+        "customer_id": "C06",
+        "technician": "T3",
+        "slot": "11:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V07",
+        "customer_id": "C07",
+        "technician": "T1",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V08",
+        "customer_id": "C08",
+        "technician": "T2",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V09",
+        "customer_id": "C09",
+        "technician": "T3",
+        "slot": "14:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "V10",
+        "customer_id": "C10",
+        "technician": "T1",
+        "slot": "16:00",
+        "day": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "id": "WL-W01",
+        "customer_id": "W01",
+        "technician": "T1",
+        "slot": "09:00",
+        "day": "2026-12-29",
+        "status": "waitlist_booked"
+      }
+    ],
+    "waiting": [
+      {
+        "customer_id": "W02",
+        "order": 2,
+        "ready": true
+      },
+      {
+        "customer_id": "W03",
+        "order": 3,
+        "ready": true
+      },
+      {
+        "customer_id": "W04",
+        "order": 4,
+        "ready": true
+      }
+    ],
+    "call_status": "cancelled",
+    "message": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule. Your visit will be cancelled; thank you.",
+    "details": {},
+    "decision": "cancelled",
+    "reason": "Explicit cancellation; released slot allocated to FIFO waitlist W01.",
+    "human": false,
+    "opt_out": false,
+    "events": [
+      {
+        "node": "calling",
+        "choice": "2",
+        "status": "cancelled"
+      },
+      {
+        "node": "decision",
+        "action": "cancelled",
+        "reason": "Explicit cancellation; released slot allocated to FIFO waitlist W01."
+      }
+    ],
+    "expected": "cancelled",
+    "pass": true,
+    "run_id": "1ea615f4-2395-4e45-aaa5-f7f2ba40eb26"
+  }
+]

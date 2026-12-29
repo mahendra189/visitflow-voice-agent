@@ -1,0 +1,14 @@
+.venv/
+.env
+.env.*
+!.env.example
+.local-db/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+artifacts/video/
+
+artifacts/web-server.log
+
+artifacts/video-review/

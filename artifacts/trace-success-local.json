@@ -1,0 +1,166 @@
+[
+  {
+    "case_id": "success_hindi",
+    "visit_id": "V04",
+    "choice": "3",
+    "reply": "समस्या: फ्रिज ठंडा नहीं; पहचान: नीला गेट; समय: 16:00",
+    "visits": [
+      {
+        "id": "V01",
+        "customer_id": "C01",
+        "technician": "T1",
+        "slot": "09:00",
+        "day": "2026-12-30",
+        "status": "booked"
+      },
+      {
+        "id": "V02",
+        "customer_id": "C02",
+        "technician": "T2",
+        "slot": "09:00",
+        "day": "2026-12-30",
+        "status": "booked"
+      },
+      {
+        "id": "V03",
+        "customer_id": "C03",
+        "technician": "T3",
+        "slot": "09:00",
+        "day": "2026-12-30",
+        "status": "booked"
+      },
+      {
+        "id": "V04",
+        "customer_id": "C04",
+        "technician": "T2",
+        "slot": "16:00",
+        "day": "2026-12-30",
+        "status": "confirmed"
+      },
+      {
+        "id": "V05",
+        "customer_id": "C05",
+        "technician": "T2",
+        "slot": "11:00",
+        "day": "2026-12-30",
+        "status": "booked"
+      },
+      {
+        "id": "V06",
+        "customer_id": "C06",
+        "technician": "T3",
+        "slot": "11:00",
+        "day": "2026-12-30",
+        "status": "booked"
+      },
+      {
+        "id": "V07",
+        "customer_id": "C07",
+        "technician": "T1",
+        "slot": "14:00",
+        "day": "2026-12-30",
+        "status": "booked"
+      },
+      {
+        "id": "V08",
+        "customer_id": "C08",
+        "technician": "T2",
+        "slot": "14:00",
+        "day": "2026-12-30",
+        "status": "booked"
+      },
+      {
+        "id": "V09",
+        "customer_id": "C09",
+        "technician": "T3",
+        "slot": "14:00",
+        "day": "2026-12-30",
+        "status": "booked"
+      },
+      {
+        "id": "V10",
+        "customer_id": "C10",
+        "technician": "T1",
+        "slot": "16:00",
+        "day": "2026-12-30",
+        "status": "booked"
+      },
+      {
+        "id": "WL-W01",
+        "customer_id": "W01",
+        "technician": "T1",
+        "slot": "11:00",
+        "day": "2026-12-30",
+        "status": "waitlist_booked"
+      }
+    ],
+    "waiting": [
+      {
+        "customer_id": "W02",
+        "order": 2,
+        "ready": true
+      },
+      {
+        "customer_id": "W03",
+        "order": 3,
+        "ready": true
+      },
+      {
+        "customer_id": "W04",
+        "order": 4,
+        "ready": true
+      }
+    ],
+    "call_status": "reschedule",
+    "message": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule. Please share the issue, landmark and preferred time.",
+    "details": {
+      "problem": "फ्रिज ठंडा नहीं",
+      "landmark": "नीला गेट",
+      "requested_slot": "16:00",
+      "ambiguous": false,
+      "urgent": false,
+      "contradiction": false,
+      "opt_out": false,
+      "question": null
+    },
+    "answer": null,
+    "faq_id": null,
+    "decision": "rescheduled",
+    "reason": "Moved to T2 at 16:00; old slot released to waitlist W01.",
+    "human": false,
+    "opt_out": false,
+    "events": [
+      {
+        "node": "calling",
+        "choice": "3",
+        "status": "reschedule",
+        "duration_ms": 0.016
+      },
+      {
+        "node": "detail",
+        "details": {
+          "problem": "फ्रिज ठंडा नहीं",
+          "landmark": "नीला गेट",
+          "requested_slot": "16:00",
+          "ambiguous": false,
+          "urgent": false,
+          "contradiction": false,
+          "opt_out": false,
+          "question": null
+        },
+        "faq_id": null,
+        "duration_ms": 10339.13
+      },
+      {
+        "node": "decision",
+        "action": "rescheduled",
+        "reason": "Moved to T2 at 16:00; old slot released to waitlist W01.",
+        "duration_ms": 0.029
+      }
+    ],
+    "expected": "rescheduled",
+    "pass": true,
+    "run_id": "39310d68-0a1c-4c06-83a6-a9a35af07cb7",
+    "duration_ms": 10396.95
+  }
+]

@@ -1,0 +1,2 @@
+# Product context
+Shramii assignment: local, mock-only repair-visit confirmation prototype. The reviewer needs to see the real Calling → Detail → Decision graph, bilingual extraction, deterministic scheduling and human handoffs. The reviewer is not a real dispatcher; the interface must distinguish simulation, offline deterministic baseline, actual local Qwen and external traces. It must not make calls, expose phone numbers, publish data or imply live database persistence from the browser.

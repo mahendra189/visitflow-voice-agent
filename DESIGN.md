@@ -1,0 +1,5 @@
+# Dispatch workbench
+Operate mode. A daylight dispatch board, not a generic AI chat: simulator form, graph and technician timetable are the primary evidence. Restrained palette: slate ink #193438, pale mineral ground #f1f5f4, paper #fff, teal #176d61, mint #e0f2e9, amber #8d560c. Body system sans, tabular numerals for booking times. Teal selected controls and decisions; warning tint and label for held bookings. Signature interaction: a simulated call visibly routes through graph nodes, then the schedule matrix updates and highlights the affected visit. No decoration or fake live data. Use mobile structural stacking, visible focus, keyboard-accessible controls and reduced-motion support.
+
+## Interview walkthrough enhancement
+Calm professional tactile controls: only the primary run action gets a 3 px lower edge and matching press travel. Voice playback is user-initiated fixed local audio. Node latency comes from real measurements. Before/after snapshots show actual slot diffs. Comparison runs independent baseline and Qwen graphs on the same synthetic input; agreement is not accuracy.

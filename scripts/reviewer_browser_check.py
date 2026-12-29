@@ -1,0 +1,37 @@
+from playwright.sync_api import sync_playwright, expect
+from pathlib import Path
+import json
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",headless=True)
+    page=browser.new_page(viewport={"width":1440,"height":1250},device_scale_factor=1)
+    errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto("http://127.0.0.1:8766")
+    page.locator("#preset option").first.wait_for(state="attached")
+    page.select_option("#preset","free_english")
+    page.locator("#reviewer").check()
+    page.locator("#compare").click()
+    expect(page.locator("#compareGrid .compare-card")).to_have_count(2,timeout=90000)
+    expect(page.locator("#decision")).to_contain_text("Visit confirmed")
+    # The decision is visible independently of the asynchronous reviewer.
+    expect(page.locator("#reviewStatus")).to_have_text("Advisory only",timeout=50000)
+    expect(page.locator("#reviewPanel .risk-row")).to_have_count(4)
+    expect(page.locator("#decision")).to_contain_text("Visit confirmed")
+    expect(page.locator("#timelineRows")).to_contain_text("System One review")
+    expect(page.locator("#reviewBenchmark")).to_contain_text("7/18")
+    page.locator("#reviewPanel").screenshot(path="artifacts/Shramii_SystemOne_Reviewer.png")
+    page.screenshot(path="artifacts/Shramii_Hybrid_Workbench.png",full_page=True)
+    page.select_option("#preset","08_optout")
+    page.locator('input[name="mode"][value="baseline"]').check()
+    page.locator("#run").click()
+    expect(page.locator("#decision")).to_contain_text("Human review needed",timeout=30000)
+    expect(page.locator("#reviewStatus")).to_have_text("Advisory only",timeout=50000)
+    expect(page.locator("#reviewPanel")).to_contain_text("Booking outcome unchanged")
+    expect(page.locator("#holdCount")).to_have_text("1")
+    expect(page.locator("#waitCount")).to_have_text("4")
+    page.locator("#reviewPanel").screenshot(path="artifacts/Shramii_SystemOne_OptOut.png")
+    page.set_viewport_size({"width":390,"height":844})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert not errors,errors
+    browser.close()
+    Path("artifacts/systemone-browser-checks.json").write_text(json.dumps({"real_qwen_tev1_comparison":"pass","shadow_optout_no_release":"pass","actual_scores_and_timing":"pass","benchmark_disclosed":"pass","mobile_no_overflow":"pass","page_errors":errors},indent=2))
+    print("Hybrid model browser checks passed.")

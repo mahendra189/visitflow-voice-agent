@@ -1,0 +1,141 @@
+{
+  "case_id": "failed_model",
+  "visit_id": "V01",
+  "choice": "1",
+  "reply": "Problem: fridge warm; landmark: blue gate; time: 09:00",
+  "visits": [
+    {
+      "id": "V01",
+      "customer_id": "C01",
+      "technician": "T1",
+      "slot": "09:00",
+      "day": "2026-12-29",
+      "status": "held"
+    },
+    {
+      "id": "V02",
+      "customer_id": "C02",
+      "technician": "T2",
+      "slot": "09:00",
+      "day": "2026-12-29",
+      "status": "booked"
+    },
+    {
+      "id": "V03",
+      "customer_id": "C03",
+      "technician": "T3",
+      "slot": "09:00",
+      "day": "2026-12-29",
+      "status": "booked"
+    },
+    {
+      "id": "V04",
+      "customer_id": "C04",
+      "technician": "T1",
+      "slot": "11:00",
+      "day": "2026-12-29",
+      "status": "booked"
+    },
+    {
+      "id": "V05",
+      "customer_id": "C05",
+      "technician": "T2",
+      "slot": "11:00",
+      "day": "2026-12-29",
+      "status": "booked"
+    },
+    {
+      "id": "V06",
+      "customer_id": "C06",
+      "technician": "T3",
+      "slot": "11:00",
+      "day": "2026-12-29",
+      "status": "booked"
+    },
+    {
+      "id": "V07",
+      "customer_id": "C07",
+      "technician": "T1",
+      "slot": "14:00",
+      "day": "2026-12-29",
+      "status": "booked"
+    },
+    {
+      "id": "V08",
+      "customer_id": "C08",
+      "technician": "T2",
+      "slot": "14:00",
+      "day": "2026-12-29",
+      "status": "booked"
+    },
+    {
+      "id": "V09",
+      "customer_id": "C09",
+      "technician": "T3",
+      "slot": "14:00",
+      "day": "2026-12-29",
+      "status": "booked"
+    },
+    {
+      "id": "V10",
+      "customer_id": "C10",
+      "technician": "T1",
+      "slot": "16:00",
+      "day": "2026-12-29",
+      "status": "booked"
+    }
+  ],
+  "waiting": [
+    {
+      "customer_id": "W01",
+      "order": 1,
+      "ready": true
+    },
+    {
+      "customer_id": "W02",
+      "order": 2,
+      "ready": true
+    },
+    {
+      "customer_id": "W03",
+      "order": 3,
+      "ready": true
+    },
+    {
+      "customer_id": "W04",
+      "order": 4,
+      "ready": true
+    }
+  ],
+  "call_status": "confirmed",
+  "message": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule. Thank you. Please share the appliance issue, landmark and time.",
+  "details": {},
+  "decision": "human",
+  "reason": "Structured extraction failed; human review required.",
+  "human": true,
+  "opt_out": false,
+  "events": [
+    {
+      "node": "calling",
+      "choice": "1",
+      "status": "confirmed"
+    },
+    {
+      "node": "detail",
+      "error": "ResponseError"
+    },
+    {
+      "node": "decision",
+      "action": "human",
+      "reason": "Structured extraction failed; human review required."
+    },
+    {
+      "node": "human_handoff",
+      "queued": true,
+      "reason": "Structured extraction failed; human review required."
+    }
+  ],
+  "expected": "human",
+  "pass": true,
+  "run_id": "173d6427-54c9-428a-b5cd-e37bffd23b2a"
+}

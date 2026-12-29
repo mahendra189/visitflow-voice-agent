@@ -1,0 +1,12 @@
+# Shramii submission checklist
+- [x] Source files, README with setup, reproducible dependency lock.
+- [x] Three agents and 10-visit shared scenario.
+- [x] LangGraph, LangChain prompt/structured extraction, local model and FAQ grounding.
+- [x] Real PostgreSQL and MongoDB queries, unique slot, audit and outbox recovery.
+- [x] All 8 required test cases, additional security regressions, 10 labeled JSONL.
+- [x] Flow diagram and one-page integration proposal.
+- [x] 3-minute demonstration with synthetic data.
+- [x] Optional local web workbench verified in browser.
+- [x] Generate and verify both hosted synthetic traces: successful reschedule and deliberately failed model call with safe human handoff.
+- [ ] Candidate reviews explanation and artifacts. Create a shareable repository link only after approval; exclude .local-db, .venv, .env, test caches.
+- [ ] Candidate approves email and sends repo link, video, trace links and required materials before Dec 30 around 21:20 IST.
