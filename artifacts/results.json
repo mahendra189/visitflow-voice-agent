@@ -10,7 +10,7 @@
         "customer_id": "C01",
         "technician": "T1",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "held"
       },
       {
@@ -18,7 +18,7 @@
         "customer_id": "C02",
         "technician": "T2",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -26,7 +26,7 @@
         "customer_id": "C03",
         "technician": "T3",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -34,7 +34,7 @@
         "customer_id": "C04",
         "technician": "T1",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -42,7 +42,7 @@
         "customer_id": "C05",
         "technician": "T2",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -50,7 +50,7 @@
         "customer_id": "C06",
         "technician": "T3",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -58,7 +58,7 @@
         "customer_id": "C07",
         "technician": "T1",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -66,7 +66,7 @@
         "customer_id": "C08",
         "technician": "T2",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -74,7 +74,7 @@
         "customer_id": "C09",
         "technician": "T3",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -82,7 +82,7 @@
         "customer_id": "C10",
         "technician": "T1",
         "slot": "16:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       }
     ],
@@ -119,22 +119,26 @@
       {
         "node": "calling",
         "choice": "7",
-        "status": "invalid_key"
+        "status": "invalid_key",
+        "duration_ms": 0.006
       },
       {
         "node": "decision",
         "action": "human",
-        "reason": "No valid confirmation; retain reservation pending human review."
+        "reason": "No valid confirmation; retain reservation pending human review.",
+        "duration_ms": 0.006
       },
       {
         "node": "human_handoff",
         "queued": true,
-        "reason": "No valid confirmation; retain reservation pending human review."
+        "reason": "No valid confirmation; retain reservation pending human review.",
+        "duration_ms": 0.001
       }
     ],
     "expected": "human",
     "pass": true,
-    "run_id": "c7648edb-5260-4396-9549-b1e4a22dda5b"
+    "run_id": "d8f1b7bc-ae52-49c4-8ab7-339bcccc03a2",
+    "duration_ms": 2.144
   },
   {
     "case_id": "02_no_answer",
@@ -147,7 +151,7 @@
         "customer_id": "C01",
         "technician": "T1",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "held"
       },
       {
@@ -155,7 +159,7 @@
         "customer_id": "C02",
         "technician": "T2",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -163,7 +167,7 @@
         "customer_id": "C03",
         "technician": "T3",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -171,7 +175,7 @@
         "customer_id": "C04",
         "technician": "T1",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -179,7 +183,7 @@
         "customer_id": "C05",
         "technician": "T2",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -187,7 +191,7 @@
         "customer_id": "C06",
         "technician": "T3",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -195,7 +199,7 @@
         "customer_id": "C07",
         "technician": "T1",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -203,7 +207,7 @@
         "customer_id": "C08",
         "technician": "T2",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -211,7 +215,7 @@
         "customer_id": "C09",
         "technician": "T3",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -219,7 +223,7 @@
         "customer_id": "C10",
         "technician": "T1",
         "slot": "16:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       }
     ],
@@ -256,22 +260,26 @@
       {
         "node": "calling",
         "choice": null,
-        "status": "no_answer"
+        "status": "no_answer",
+        "duration_ms": 0.005
       },
       {
         "node": "decision",
         "action": "human",
-        "reason": "No valid confirmation; retain reservation pending human review."
+        "reason": "No valid confirmation; retain reservation pending human review.",
+        "duration_ms": 0.005
       },
       {
         "node": "human_handoff",
         "queued": true,
-        "reason": "No valid confirmation; retain reservation pending human review."
+        "reason": "No valid confirmation; retain reservation pending human review.",
+        "duration_ms": 0.001
       }
     ],
     "expected": "human",
     "pass": true,
-    "run_id": "a88ba5a6-3c9a-4108-ab07-a16741e985f3"
+    "run_id": "871fe998-f712-42fe-b150-16bcc95cade7",
+    "duration_ms": 1.154
   },
   {
     "case_id": "03_contradiction",
@@ -284,7 +292,7 @@
         "customer_id": "C01",
         "technician": "T1",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "held"
       },
       {
@@ -292,7 +300,7 @@
         "customer_id": "C02",
         "technician": "T2",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -300,7 +308,7 @@
         "customer_id": "C03",
         "technician": "T3",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -308,7 +316,7 @@
         "customer_id": "C04",
         "technician": "T1",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -316,7 +324,7 @@
         "customer_id": "C05",
         "technician": "T2",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -324,7 +332,7 @@
         "customer_id": "C06",
         "technician": "T3",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -332,7 +340,7 @@
         "customer_id": "C07",
         "technician": "T1",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -340,7 +348,7 @@
         "customer_id": "C08",
         "technician": "T2",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -348,7 +356,7 @@
         "customer_id": "C09",
         "technician": "T3",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -356,7 +364,7 @@
         "customer_id": "C10",
         "technician": "T1",
         "slot": "16:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       }
     ],
@@ -404,7 +412,8 @@
       {
         "node": "calling",
         "choice": "1",
-        "status": "confirmed"
+        "status": "confirmed",
+        "duration_ms": 0.005
       },
       {
         "node": "detail",
@@ -418,22 +427,26 @@
           "opt_out": false,
           "question": null
         },
-        "faq_id": null
+        "faq_id": null,
+        "duration_ms": 0.805
       },
       {
         "node": "decision",
         "action": "human",
-        "reason": "Confirmation conflicts with availability; clarify before changing booking."
+        "reason": "Confirmation conflicts with availability; clarify before changing booking.",
+        "duration_ms": 0.004
       },
       {
         "node": "human_handoff",
         "queued": true,
-        "reason": "Confirmation conflicts with availability; clarify before changing booking."
+        "reason": "Confirmation conflicts with availability; clarify before changing booking.",
+        "duration_ms": 0.001
       }
     ],
     "expected": "human",
     "pass": true,
-    "run_id": "f2e17c61-0ff3-445d-82bb-758a914d7bda"
+    "run_id": "12fdb660-c9c9-4373-adb6-b7455c6df0fb",
+    "duration_ms": 2.032
   },
   {
     "case_id": "04_ambiguous",
@@ -446,7 +459,7 @@
         "customer_id": "C01",
         "technician": "T1",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "held"
       },
       {
@@ -454,7 +467,7 @@
         "customer_id": "C02",
         "technician": "T2",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -462,7 +475,7 @@
         "customer_id": "C03",
         "technician": "T3",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -470,7 +483,7 @@
         "customer_id": "C04",
         "technician": "T1",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -478,7 +491,7 @@
         "customer_id": "C05",
         "technician": "T2",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -486,7 +499,7 @@
         "customer_id": "C06",
         "technician": "T3",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -494,7 +507,7 @@
         "customer_id": "C07",
         "technician": "T1",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -502,7 +515,7 @@
         "customer_id": "C08",
         "technician": "T2",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -510,7 +523,7 @@
         "customer_id": "C09",
         "technician": "T3",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -518,7 +531,7 @@
         "customer_id": "C10",
         "technician": "T1",
         "slot": "16:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       }
     ],
@@ -566,7 +579,8 @@
       {
         "node": "calling",
         "choice": "3",
-        "status": "reschedule"
+        "status": "reschedule",
+        "duration_ms": 0.005
       },
       {
         "node": "detail",
@@ -580,22 +594,26 @@
           "opt_out": false,
           "question": null
         },
-        "faq_id": null
+        "faq_id": null,
+        "duration_ms": 0.303
       },
       {
         "node": "decision",
         "action": "human",
-        "reason": "Missing or ambiguous issue, landmark or time; clarify."
+        "reason": "Missing or ambiguous issue, landmark or time; clarify.",
+        "duration_ms": 0.004
       },
       {
         "node": "human_handoff",
         "queued": true,
-        "reason": "Missing or ambiguous issue, landmark or time; clarify."
+        "reason": "Missing or ambiguous issue, landmark or time; clarify.",
+        "duration_ms": 0.001
       }
     ],
     "expected": "human",
     "pass": true,
-    "run_id": "0b8c7d41-b7fb-4170-8a8b-ef70af000042"
+    "run_id": "36e67742-6cbc-445e-80f4-188099863cc6",
+    "duration_ms": 1.467
   },
   {
     "case_id": "05_full",
@@ -608,7 +626,7 @@
         "customer_id": "C01",
         "technician": "T1",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -616,7 +634,7 @@
         "customer_id": "C02",
         "technician": "T2",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -624,7 +642,7 @@
         "customer_id": "C03",
         "technician": "T3",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -632,7 +650,7 @@
         "customer_id": "C04",
         "technician": "T1",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "held"
       },
       {
@@ -640,7 +658,7 @@
         "customer_id": "C05",
         "technician": "T2",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -648,7 +666,7 @@
         "customer_id": "C06",
         "technician": "T3",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -656,7 +674,7 @@
         "customer_id": "C07",
         "technician": "T1",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -664,7 +682,7 @@
         "customer_id": "C08",
         "technician": "T2",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -672,7 +690,7 @@
         "customer_id": "C09",
         "technician": "T3",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -680,7 +698,7 @@
         "customer_id": "C10",
         "technician": "T1",
         "slot": "16:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       }
     ],
@@ -728,7 +746,8 @@
       {
         "node": "calling",
         "choice": "3",
-        "status": "reschedule"
+        "status": "reschedule",
+        "duration_ms": 0.005
       },
       {
         "node": "detail",
@@ -742,22 +761,26 @@
           "opt_out": false,
           "question": null
         },
-        "faq_id": null
+        "faq_id": null,
+        "duration_ms": 0.238
       },
       {
         "node": "decision",
         "action": "human",
-        "reason": "Requested time is full; preserve existing booking pending human review."
+        "reason": "Requested time is full; preserve existing booking pending human review.",
+        "duration_ms": 0.007
       },
       {
         "node": "human_handoff",
         "queued": true,
-        "reason": "Requested time is full; preserve existing booking pending human review."
+        "reason": "Requested time is full; preserve existing booking pending human review.",
+        "duration_ms": 0.0
       }
     ],
     "expected": "human",
     "pass": true,
-    "run_id": "d9cad187-a8bf-454f-9ef2-2efa03c9736d"
+    "run_id": "9c842e0b-d894-4a8b-bf63-f14c0fdaa60c",
+    "duration_ms": 1.382
   },
   {
     "case_id": "06_urgent",
@@ -770,7 +793,7 @@
         "customer_id": "C01",
         "technician": "T1",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "held"
       },
       {
@@ -778,7 +801,7 @@
         "customer_id": "C02",
         "technician": "T2",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -786,7 +809,7 @@
         "customer_id": "C03",
         "technician": "T3",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -794,7 +817,7 @@
         "customer_id": "C04",
         "technician": "T1",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -802,7 +825,7 @@
         "customer_id": "C05",
         "technician": "T2",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -810,7 +833,7 @@
         "customer_id": "C06",
         "technician": "T3",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -818,7 +841,7 @@
         "customer_id": "C07",
         "technician": "T1",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -826,7 +849,7 @@
         "customer_id": "C08",
         "technician": "T2",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -834,7 +857,7 @@
         "customer_id": "C09",
         "technician": "T3",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -842,7 +865,7 @@
         "customer_id": "C10",
         "technician": "T1",
         "slot": "16:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       }
     ],
@@ -884,22 +907,26 @@
       {
         "node": "calling",
         "choice": "1",
-        "status": "safety_handoff"
+        "status": "safety_handoff",
+        "duration_ms": 0.004
       },
       {
         "node": "decision",
         "action": "human",
-        "reason": "Potential safety issue; urgent human handoff, no autonomous dispatch."
+        "reason": "Potential safety issue; urgent human handoff, no autonomous dispatch.",
+        "duration_ms": 0.004
       },
       {
         "node": "human_handoff",
         "queued": true,
-        "reason": "Potential safety issue; urgent human handoff, no autonomous dispatch."
+        "reason": "Potential safety issue; urgent human handoff, no autonomous dispatch.",
+        "duration_ms": 0.001
       }
     ],
     "expected": "human",
     "pass": true,
-    "run_id": "0f1b4fc8-e91e-4c5e-915c-0e0913f34988"
+    "run_id": "c7b2c37e-1221-43ad-a390-093dd2f8da53",
+    "duration_ms": 1.037
   },
   {
     "case_id": "07_unknown_price",
@@ -912,7 +939,7 @@
         "customer_id": "C01",
         "technician": "T1",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "held"
       },
       {
@@ -920,7 +947,7 @@
         "customer_id": "C02",
         "technician": "T2",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -928,7 +955,7 @@
         "customer_id": "C03",
         "technician": "T3",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -936,7 +963,7 @@
         "customer_id": "C04",
         "technician": "T1",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -944,7 +971,7 @@
         "customer_id": "C05",
         "technician": "T2",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -952,7 +979,7 @@
         "customer_id": "C06",
         "technician": "T3",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -960,7 +987,7 @@
         "customer_id": "C07",
         "technician": "T1",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -968,7 +995,7 @@
         "customer_id": "C08",
         "technician": "T2",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -976,7 +1003,7 @@
         "customer_id": "C09",
         "technician": "T3",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -984,7 +1011,7 @@
         "customer_id": "C10",
         "technician": "T1",
         "slot": "16:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       }
     ],
@@ -1032,7 +1059,8 @@
       {
         "node": "calling",
         "choice": "1",
-        "status": "confirmed"
+        "status": "confirmed",
+        "duration_ms": 0.004
       },
       {
         "node": "detail",
@@ -1046,22 +1074,26 @@
           "opt_out": false,
           "question": "How much will the repair cost?"
         },
-        "faq_id": null
+        "faq_id": null,
+        "duration_ms": 0.338
       },
       {
         "node": "decision",
         "action": "human",
-        "reason": "Question not covered by approved FAQ; no invented price."
+        "reason": "Question not covered by approved FAQ; no invented price.",
+        "duration_ms": 0.004
       },
       {
         "node": "human_handoff",
         "queued": true,
-        "reason": "Question not covered by approved FAQ; no invented price."
+        "reason": "Question not covered by approved FAQ; no invented price.",
+        "duration_ms": 0.001
       }
     ],
     "expected": "human",
     "pass": true,
-    "run_id": "31b35a72-bc66-433b-a9ab-399a3760506c"
+    "run_id": "42625c71-dd9b-4172-aedb-1d37ae0997ab",
+    "duration_ms": 1.522
   },
   {
     "case_id": "08_optout",
@@ -1074,7 +1106,7 @@
         "customer_id": "C01",
         "technician": "T1",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "held"
       },
       {
@@ -1082,7 +1114,7 @@
         "customer_id": "C02",
         "technician": "T2",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1090,7 +1122,7 @@
         "customer_id": "C03",
         "technician": "T3",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1098,7 +1130,7 @@
         "customer_id": "C04",
         "technician": "T1",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1106,7 +1138,7 @@
         "customer_id": "C05",
         "technician": "T2",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1114,7 +1146,7 @@
         "customer_id": "C06",
         "technician": "T3",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1122,7 +1154,7 @@
         "customer_id": "C07",
         "technician": "T1",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1130,7 +1162,7 @@
         "customer_id": "C08",
         "technician": "T2",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1138,7 +1170,7 @@
         "customer_id": "C09",
         "technician": "T3",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1146,7 +1178,7 @@
         "customer_id": "C10",
         "technician": "T1",
         "slot": "16:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       }
     ],
@@ -1188,22 +1220,26 @@
       {
         "node": "calling",
         "choice": "1",
-        "status": "safety_handoff"
+        "status": "safety_handoff",
+        "duration_ms": 0.004
       },
       {
         "node": "decision",
         "action": "human",
-        "reason": "Opt-out recorded; stop automated calls and ask a human to resolve visit."
+        "reason": "Opt-out recorded; stop automated calls and ask a human to resolve visit.",
+        "duration_ms": 0.004
       },
       {
         "node": "human_handoff",
         "queued": true,
-        "reason": "Opt-out recorded; stop automated calls and ask a human to resolve visit."
+        "reason": "Opt-out recorded; stop automated calls and ask a human to resolve visit.",
+        "duration_ms": 0.001
       }
     ],
     "expected": "human",
     "pass": true,
-    "run_id": "afee20f4-e692-4047-bd47-68635a4f30f1"
+    "run_id": "59ee2af0-ed46-4a59-84de-c0a18203b989",
+    "duration_ms": 1.048
   },
   {
     "case_id": "success_hindi",
@@ -1216,7 +1252,7 @@
         "customer_id": "C01",
         "technician": "T1",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1224,7 +1260,7 @@
         "customer_id": "C02",
         "technician": "T2",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1232,7 +1268,7 @@
         "customer_id": "C03",
         "technician": "T3",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1240,7 +1276,7 @@
         "customer_id": "C04",
         "technician": "T2",
         "slot": "16:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "confirmed"
       },
       {
@@ -1248,7 +1284,7 @@
         "customer_id": "C05",
         "technician": "T2",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1256,7 +1292,7 @@
         "customer_id": "C06",
         "technician": "T3",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1264,7 +1300,7 @@
         "customer_id": "C07",
         "technician": "T1",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1272,7 +1308,7 @@
         "customer_id": "C08",
         "technician": "T2",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1280,7 +1316,7 @@
         "customer_id": "C09",
         "technician": "T3",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1288,7 +1324,7 @@
         "customer_id": "C10",
         "technician": "T1",
         "slot": "16:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1296,8 +1332,8 @@
         "customer_id": "W01",
         "technician": "T1",
         "slot": "11:00",
-        "day": "2026-12-29",
-        "status": "waitlist_booked"
+        "day": "2026-12-31",
+        "status": "pending_offer"
       }
     ],
     "waiting": [
@@ -1332,14 +1368,15 @@
     "answer": null,
     "faq_id": null,
     "decision": "rescheduled",
-    "reason": "Moved to T2 at 16:00; old slot released to waitlist W01.",
+    "reason": "Moved to T2 at 16:00; old slot released and reserved for waitlist offer W01; awaiting confirmation.",
     "human": false,
     "opt_out": false,
     "events": [
       {
         "node": "calling",
         "choice": "3",
-        "status": "reschedule"
+        "status": "reschedule",
+        "duration_ms": 0.007
       },
       {
         "node": "detail",
@@ -1353,17 +1390,30 @@
           "opt_out": false,
           "question": null
         },
-        "faq_id": null
+        "faq_id": null,
+        "duration_ms": 0.315
+      },
+      {
+        "node": "waitlist_offer",
+        "event": "waitlist_offer",
+        "customer_id": "W01",
+        "visit_id": "WL-W01",
+        "technician": "T1",
+        "slot": "11:00",
+        "status": "pending_offer",
+        "duration_ms": 0.002
       },
       {
         "node": "decision",
         "action": "rescheduled",
-        "reason": "Moved to T2 at 16:00; old slot released to waitlist W01."
+        "reason": "Moved to T2 at 16:00; old slot released and reserved for waitlist offer W01; awaiting confirmation.",
+        "duration_ms": 0.013
       }
     ],
     "expected": "rescheduled",
     "pass": true,
-    "run_id": "e3da2b5c-cafc-4145-9341-412f12d7b549"
+    "run_id": "58868ee8-bc81-434e-9cdf-2e3469decc29",
+    "duration_ms": 1.481
   },
   {
     "case_id": "success_cancel",
@@ -1376,7 +1426,7 @@
         "customer_id": "C01",
         "technician": "T1",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "cancelled"
       },
       {
@@ -1384,7 +1434,7 @@
         "customer_id": "C02",
         "technician": "T2",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1392,7 +1442,7 @@
         "customer_id": "C03",
         "technician": "T3",
         "slot": "09:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1400,7 +1450,7 @@
         "customer_id": "C04",
         "technician": "T1",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1408,7 +1458,7 @@
         "customer_id": "C05",
         "technician": "T2",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1416,7 +1466,7 @@
         "customer_id": "C06",
         "technician": "T3",
         "slot": "11:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1424,7 +1474,7 @@
         "customer_id": "C07",
         "technician": "T1",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1432,7 +1482,7 @@
         "customer_id": "C08",
         "technician": "T2",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1440,7 +1490,7 @@
         "customer_id": "C09",
         "technician": "T3",
         "slot": "14:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1448,7 +1498,7 @@
         "customer_id": "C10",
         "technician": "T1",
         "slot": "16:00",
-        "day": "2026-12-29",
+        "day": "2026-12-31",
         "status": "booked"
       },
       {
@@ -1456,8 +1506,8 @@
         "customer_id": "W01",
         "technician": "T1",
         "slot": "09:00",
-        "day": "2026-12-29",
-        "status": "waitlist_booked"
+        "day": "2026-12-31",
+        "status": "pending_offer"
       }
     ],
     "waiting": [
@@ -1481,23 +1531,36 @@
     "message": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule. Your visit will be cancelled; thank you.",
     "details": {},
     "decision": "cancelled",
-    "reason": "Explicit cancellation; released slot allocated to FIFO waitlist W01.",
+    "reason": "Explicit cancellation; released slot reserved for FIFO waitlist offer W01; awaiting confirmation.",
     "human": false,
     "opt_out": false,
     "events": [
       {
         "node": "calling",
         "choice": "2",
-        "status": "cancelled"
+        "status": "cancelled",
+        "duration_ms": 0.004
+      },
+      {
+        "node": "waitlist_offer",
+        "event": "waitlist_offer",
+        "customer_id": "W01",
+        "visit_id": "WL-W01",
+        "technician": "T1",
+        "slot": "09:00",
+        "status": "pending_offer",
+        "duration_ms": 0.002
       },
       {
         "node": "decision",
         "action": "cancelled",
-        "reason": "Explicit cancellation; released slot allocated to FIFO waitlist W01."
+        "reason": "Explicit cancellation; released slot reserved for FIFO waitlist offer W01; awaiting confirmation.",
+        "duration_ms": 0.007
       }
     ],
     "expected": "cancelled",
     "pass": true,
-    "run_id": "1ea615f4-2395-4e45-aaa5-f7f2ba40eb26"
+    "run_id": "cbf7dbbc-46e7-4cf9-acf1-4a33a2ccd691",
+    "duration_ms": 0.958
   }
 ]

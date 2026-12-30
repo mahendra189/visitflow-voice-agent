@@ -13,7 +13,15 @@ CREATE TABLE IF NOT EXISTS customers(id text PRIMARY KEY, do_not_call boolean NO
 CREATE TABLE IF NOT EXISTS technicians(id text PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS visits(id text PRIMARY KEY, customer_id text NOT NULL REFERENCES customers,
  technician text NOT NULL REFERENCES technicians, visit_day date NOT NULL, slot time NOT NULL,
- status text NOT NULL CHECK(status IN ('booked','held','cancelled','confirmed','waitlist_booked')));
+ status text NOT NULL CHECK(status IN ('booked','held','cancelled','confirmed','waitlist_booked','pending_offer')));
+-- Upgrade the check for existing isolated demo databases without changing rows.
+DO $$ BEGIN
+ IF EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='visits'::regclass AND conname='visits_status_check'
+            AND position('pending_offer' IN pg_get_constraintdef(oid))=0) THEN
+    ALTER TABLE visits DROP CONSTRAINT visits_status_check;
+    ALTER TABLE visits ADD CONSTRAINT visits_status_check CHECK (status IN ('booked','held','cancelled','confirmed','waitlist_booked','pending_offer'));
+ END IF;
+END $$;
 CREATE UNIQUE INDEX IF NOT EXISTS active_tech_slot ON visits(technician, visit_day,slot) WHERE status <> 'cancelled';
 CREATE TABLE IF NOT EXISTS waiting_list(customer_id text PRIMARY KEY REFERENCES customers, priority int NOT NULL, ready boolean NOT NULL);
 CREATE TABLE IF NOT EXISTS call_responses(case_id text PRIMARY KEY, visit_id text NOT NULL REFERENCES visits,

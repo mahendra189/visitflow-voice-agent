@@ -49,11 +49,26 @@ PROMPT = ChatPromptTemplate.from_messages([
 def guards(text: str) -> dict:
     t=text.casefold()
     return dict(
-        urgent=any(k in t for k in ("burning smell","smoke","fire","sparking","electric shock","जलने","धुआं","धुआँ","आग","करंट")),
-        contradiction=any(k in t for k in ("not be home","won't be home","will not be home","not at home","cancel the visit","cancel my visit","घर पर नहीं","घर नहीं","नहीं रहूंगा","नहीं रहूँगा","रद्द कर")),
+        urgent=any(k in t for k in ("burning smell","smoke","fire","spark","sparks","sparking","short circuit","gas smell","smell of gas","burnt smell","burning","electric shock","जलने","धुआं","धुआँ","आग","करंट")),
+        contradiction=any(k in t for k in ("not be home","won't be home","will not be home","not at home","am not home","not home","cancel the visit","cancel my visit","घर पर नहीं","घर नहीं","नहीं रहूंगा","नहीं रहूँगा","रद्द कर")),
         opt_out=any(k in t for k in ("do not call","don't call","stop calling","no more calls","never call","मत कॉल","फोन मत","कॉल मत","दोबारा फोन नहीं","फिर कॉल नहीं")),
         ambiguous=any(k in t for k in ("maybe","sometime","after lunch","कभी","शायद","दोपहर के बाद")),
     )
+
+QUESTION_START = re.compile(r"\b(?:how much|what is|what are|can i|could i|may i|is there|do you|when (?:can|do|are)|how long)\b|कितना|कितने|क्या शुल्क",re.I)
+
+def customer_question(text: str) -> str | None:
+    """Keep only the customer's question clauses, never the surrounding detail fields."""
+    questions=[]
+    for clause in re.split(r";|\n|(?<=[.!?।])\s+",text):
+        clause=clause.strip()
+        if not clause:continue
+        marker=QUESTION_START.search(clause)
+        if marker:
+            questions.append(clause[marker.start():])
+        elif "?" in clause:
+            questions.append(re.sub(r"^(?:question|सवाल)\s*[:：]\s*","",clause,flags=re.I))
+    return " ".join(questions) or None
 
 def rules(text: str) -> Details:
     """Offline baseline for repeatable tests; not presented as an LLM."""
@@ -63,7 +78,7 @@ def rules(text: str) -> Details:
         return m.group(1).strip() if m else None
     matches=[s for s in SLOTS if s in text]
     slot=matches[0] if len(matches)==1 else None
-    question=text if "?" in text or re.search(r"how much|what is|कितना|कितने|क्या शुल्क",text,re.I) else None
+    question=customer_question(text)
     flags=guards(text)
     flags["ambiguous"] |= len(matches)>1
     return Details(problem=field("problem|समस्या"),landmark=field("landmark|पहचान|निशान"),requested_slot=slot,question=question,**flags)
@@ -94,8 +109,12 @@ def extract(text: str, model: str | None = None):
     for name,value in guards(text).items():
         if value: setattr(result,name,True)
     # Validate precise time grounded in customer text.
-    if rules(text).question and not result.question:
-        result.question=rules(text).question
+    actual_question=customer_question(text)
+    if actual_question:
+        result.question=actual_question
+    elif result.question and result.question.casefold().strip() not in text.casefold():
+        # A model-generated question that is not present in the customer's reply is not evidence.
+        result.question=None
     if result.requested_slot and result.requested_slot not in text:
         result.requested_slot=None; result.ambiguous=True
     if len([slot for slot in SLOTS if slot in text])>1:
@@ -148,12 +167,17 @@ def calling(state):
              "2":("cancelled","Your visit will be cancelled; thank you."),
              "3":("reschedule","Please share the issue, landmark and preferred time.")}
     status,msg=mapping.get(choice,("no_answer","No answer; hold for review.") if choice is None else ("invalid_key","Invalid key. Please press 1, 2 or 3; hold for review."))
-    safety=guards(state.get("reply",""))
+    reply=state.get("reply","").casefold()
+    safety=guards(reply)
+    keypad_conflict=(choice=="2" and any(k in reply for k in ("reschedule","change time","another time","different time"))) or (choice=="3" and any(k in reply for k in ("cancel","रद्द")))
     # Opt-out and urgent signals can arrive before or without a valid keypad response.
     if safety["opt_out"] or safety["urgent"]:
         status="safety_handoff";msg="A human will review this request; automated follow-up is stopped."
+    elif keypad_conflict:
+        status="keypad_conflict";msg="Your keypad choice conflicts with your reply. A human will clarify."
+        safety["contradiction"]=True
     return {"call_status":status,"message":"Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule. "+msg,
-            "details":safety if status=="safety_handoff" else {},
+            "details":safety if status in {"safety_handoff","keypad_conflict"} else {},
             "events":event(state,"calling",choice=choice,status=status)}
 
 def detail(state,model=None):
@@ -172,22 +196,28 @@ def decision(state):
     v=next(v for v in visits if v["id"]==state["visit_id"])
     d=state.get("details",{}); status=state["call_status"]
     opt=bool(d.get("opt_out"))
+    offer_events=[]
     # Keep old reservation in place on uncertainty. Human cases are held, not dispatch-ready.
     def human(reason):
         if v["status"]!="cancelled":v["status"]="held"
         return result("human",reason,True)
     def result(action,reason,human_flag=False):
         return {"visits":visits,"waiting":waiting,"decision":action,"reason":reason,"human":human_flag,
-                "opt_out":opt,"events":event(state,"decision",action=action,reason=reason)}
+                "opt_out":opt,"events":event({**state,"events":state.get("events",[])+offer_events},"decision",action=action,reason=reason)}
     def fill(old):
-        # Only an explicitly released slot can be assigned from the FIFO mock waitlist.
+        # Reserve an explicitly released slot for an offer, not an accepted booking.
+        started=perf_counter()
         eligible=sorted((w for w in waiting if w["ready"]),key=lambda w:w["order"])
         if eligible:
             w=eligible[0]; waiting.remove(w)
-            visits.append(dict(id="WL-"+w["customer_id"],customer_id=w["customer_id"],technician=old["technician"],slot=old["slot"],day=old["day"],status="waitlist_booked"))
+            visits.append(dict(id="WL-"+w["customer_id"],customer_id=w["customer_id"],technician=old["technician"],slot=old["slot"],day=old["day"],status="pending_offer"))
+            offer_events.append({"node":"waitlist_offer","event":"waitlist_offer","customer_id":w["customer_id"],
+                                 "visit_id":"WL-"+w["customer_id"],"technician":old["technician"],
+                                 "slot":old["slot"],"status":"pending_offer",
+                                 "duration_ms":round((perf_counter()-started)*1000,3)})
             return w["customer_id"]
         return None
-    if v["status"]=="cancelled" and not opt and not d.get("urgent"):
+    if v["status"]=="cancelled" and not opt and not d.get("urgent") and not d.get("contradiction"):
         return result("cancelled","Already cancelled; no additional slot was released.")
     if opt:return human("Opt-out recorded; stop automated calls and ask a human to resolve visit.")
     if d.get("urgent"):return human("Potential safety issue; urgent human handoff, no autonomous dispatch.")
@@ -195,7 +225,7 @@ def decision(state):
     if status in {"invalid_key","no_answer"}:return human("No valid confirmation; retain reservation pending human review.")
     if status=="cancelled":
         old=dict(v); v["status"]="cancelled"; w=fill(old)
-        return result("cancelled",f"Explicit cancellation; released slot"+(f" allocated to FIFO waitlist {w}." if w else "."))
+        return result("cancelled",f"Explicit cancellation; released slot"+(f" reserved for FIFO waitlist offer {w}; awaiting confirmation." if w else "."))
     if not d:return human(state.get("reason") or "No validated details.")
     if d.get("question") and not state.get("faq_id"):return human("Question not covered by approved FAQ; no invented price.")
     if d.get("ambiguous") or not all(d.get(k) for k in ("problem","landmark","requested_slot")):
@@ -210,7 +240,7 @@ def decision(state):
         v["status"]="confirmed";return result("confirmed","Existing visit affirmed.")
     old=dict(v); v.update(technician=free,slot=desired,status="confirmed")
     w=fill(old)
-    return result("rescheduled",f"Moved to {free} at {desired}; old slot released"+(f" to waitlist {w}." if w else "."))
+    return result("rescheduled",f"Moved to {free} at {desired}; old slot released"+(f" and reserved for waitlist offer {w}; awaiting confirmation." if w else "."))
 
 def handoff(state):
     return {"events":event(state,"human_handoff",queued=True,reason=state["reason"])}

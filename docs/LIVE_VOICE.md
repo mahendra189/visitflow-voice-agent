@@ -1,0 +1,30 @@
+# Live call desk (experimental; assignment main remains unchanged)
+
+Open `http://127.0.0.1:8766/live` (or the selected local port). The existing simulator is at `/`. Create a new call by choosing one of the original ten mock bookings. Select English or Hindi for local speech recognition. Press Start voice call to enable the microphone, then answer in a complete sentence and pause. The operator can also finish a reply manually, replay the prompt, type a reply, or provide a local WAV. No PSTN, real customer contact, persistent web booking, or external speech API.
+
+## Architecture
+- Browser: explicit microphone permission, turn-based local capture with voice activity and silence cutoff, bounded 16 kHz mono PCM WAV. While the agent speaks, local echo cancellation and sustained voice detection allow the user to interrupt; a short bounded pre-roll preserves the beginning of the reply. Input is held in memory; tracks are stopped on end, completion, and page navigation.
+- ASR: language-locked Whisper base INT8 (English / Hindi), backed by the already available Qwen3-ASR 0.6B INT8 fallback if Whisper weights are unavailable. Pinned Whisper model revision bb53ee204431c90d314c1cc08d28d23e5b7927cc from the sherpa-onnx Hugging Face mirror. These recognizers can make errors; short commands are especially fragile. A second recognizer comparison did not outperform language-locked Whisper on the tested short English synthetic clips.
+- Intent: fast single-question contextual Tev1 0.8B System One review for natural replies, grounded explicit commands, Qwen 3.5 2B native schema-constrained fallback, and clarification-only fuzzy recovery for possible misrecognitions. "Cancer" may propose cancellation; it never authorizes it.
+- Details: Qwen extracts grounded problem, landmark, exact supported slot; direct answers can fill the field being asked. Multiple fields in a natural sentence may reduce follow-ups. Unknown FAQs and urgent/opt-out/ambiguous signals hand off rather than inventing facts.
+- Final approval: a spoken summary and explicit yes/no. The validated request invokes the same three-agent LangGraph with deterministic booking policy and pending waitlist offers. No scheduling mutation before approval, except a protective human-review hold. The dashboard shows the actual final graph log, not fabricated intermediate node activity.
+- TTS: local KittenTTS micro 0.8 narrates each server-approved prompt. The agent speaks English; input can be English/Hindi. This supports barge-in during playback, with turn-based ASR and response generation; it is not a fully streaming speech-to-speech model. A yes spoken during an incomplete final summary is not accepted until the summary is repeated.
+- Web session: random ID, 15-minute inactivity expiry, up to four sessions and 12 turns, strict turn sequence and WAV bounds, one shared run lock. Local Host, Origin and fetch metadata guard; microphone permission limited to the live page.
+
+## Setup
+Use Python 3.12, project requirements plus `requirements-voice.txt`:
+```sh
+uv sync --python 3.12
+uv pip install --python .venv/bin/python -r requirements-voice.txt
+.venv/bin/python -m src.web --port 8768
+```
+Alternatively use the already-installed experimental environment from `~/Developer/shramii-voice-agent/.venv/bin/python` while in this checkout. Ollama runs `qwen3.5:2b` and `tev1:0.8b` on loopback. Optional model weights need to be installed separately; see pinned ASR model and TTS archive below. Model weights are ignored under `.local-models/`. On this Mac the ASR Qwen path is a symlink to the existing local weights.
+- Whisper base: `base-encoder.int8.onnx`, `base-decoder.int8.onnx`, `base-tokens.txt` in `.local-models/whisper-base/`. Expected SHA-256 of encoder: 0b8fb1304b6109976038efff5ace81720e00386f3ff6b54ee8c75291ca0a1e11; decoder: 9759d217388a01b3a4c7c15533201067b48ae819c4daafc8624e64b9409dc02d.
+- KittenTTS model archive: official sherpa-onnx tts-models release `kitten-micro-en-v0_8.tar.bz2`; folder `.local-models/kitten-micro-en-v0_8/`.
+- Whisper weights: https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/tree/bb53ee204431c90d314c1cc08d28d23e5b7927cc. KittenTTS archive: https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models.
+- The earlier Qwen-ASR evaluation and model assets stay separate from public assignment main.
+
+## Verification
+95 automated tests passed. Actual Tev1 contextual routing verified “We will confirm it”, “We’ll be home tomorrow” and “Can we do a little later?” with 240–361 ms observed warm request times on these three examples. Raw scores are advisory, not calibrated probabilities; no booking changed on these intent turns. Real synthetic five-turn speech workflow (Whisper base, Qwen detail extraction, KittenTTS prompts) completed a reschedule to 16:00; no changes before explicit spoken approval; a pending waitlist offer was generated. Headless Chrome synthetic microphone test recovered from a partial first utterance, correctly recognized a full cancellation sentence, and completed only after an explicit WAV yes. VAD, real speech playback, 375px no-overflow and zero page errors verified. This does not establish general real-world speech recognition accuracy or test the user's physical microphone. See the two synthetic verification JSON files.
+
+Barge-in verification: 95/95 tests. In headless Chrome, synthetic microphone speech stopped the actual TTS playback after 360 ms and 348 ms in two interruption trials. The first utterance was correctly recognized as cancellation; the premature yes during the summary did not mutate the schedule. A second yes after the summary completed safely cancelled the visit; waitlist status remained pending_offer. Whisper recognition took 231–815 ms and Tev1 503 ms on those turns. No browser errors or 375px horizontal overflow. Playback 1.23× with pitch preservation; 0.95 s silence cutoff; direct field answers bypass unnecessary generative extraction. Physical microphone/speaker echo performance still requires user testing. 

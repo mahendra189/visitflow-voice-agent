@@ -1,0 +1,234 @@
+{
+  "synthetic_only": true,
+  "model": "Whisper base INT8 + Qwen 3.5 + KittenTTS",
+  "turns": [
+    {
+      "name": "reschedule_long",
+      "phase": "problem",
+      "reply": "I would like to reschedule my repair appointment.",
+      "prompt": "What problem are you having with the appliance?",
+      "facts": {},
+      "decision": null
+    },
+    {
+      "name": "problem_long",
+      "phase": "landmark",
+      "reply": "The fridge is not cooling properly.",
+      "prompt": "What landmark is near your address?",
+      "facts": {
+        "problem": "Fridge not cooling properly"
+      },
+      "decision": null
+    },
+    {
+      "name": "landmark_long",
+      "phase": "slot",
+      "reply": "I live near the blue gate of the building.",
+      "prompt": "Which time works for you? Say nine A M, eleven A M, two P M, or four P M. You can also say same time.",
+      "facts": {
+        "problem": "Fridge not cooling properly",
+        "landmark": "Blue Gate"
+      },
+      "decision": null
+    },
+    {
+      "name": "time_long",
+      "phase": "approval",
+      "reply": "4pm works for me",
+      "prompt": "The issue is Fridge not cooling properly. The landmark is Blue Gate. You want to reschedule the visit for four P M. Please say yes to confirm this request, or no.",
+      "facts": {
+        "problem": "Fridge not cooling properly",
+        "landmark": "Blue Gate",
+        "requested_slot": "16:00"
+      },
+      "decision": null
+    },
+    {
+      "name": "yes_long",
+      "phase": "done",
+      "reply": "Yes, that is correct.",
+      "prompt": "Your visit is rescheduled. Thank you.",
+      "facts": {
+        "problem": "Fridge not cooling properly",
+        "landmark": "Blue Gate",
+        "requested_slot": "16:00"
+      },
+      "decision": "rescheduled"
+    }
+  ],
+  "result": {
+    "case_id": "live_deeba87d-5b8a-4fe5-bee8-dcb367c651d0",
+    "visit_id": "V04",
+    "choice": "3",
+    "reply": "Problem: Fridge not cooling properly; landmark: Blue Gate; time: 16:00",
+    "visits": [
+      {
+        "id": "V01",
+        "customer_id": "C01",
+        "technician": "T1",
+        "slot": "09:00",
+        "day": "2026-12-31",
+        "status": "booked"
+      },
+      {
+        "id": "V02",
+        "customer_id": "C02",
+        "technician": "T2",
+        "slot": "09:00",
+        "day": "2026-12-31",
+        "status": "booked"
+      },
+      {
+        "id": "V03",
+        "customer_id": "C03",
+        "technician": "T3",
+        "slot": "09:00",
+        "day": "2026-12-31",
+        "status": "booked"
+      },
+      {
+        "id": "V04",
+        "customer_id": "C04",
+        "technician": "T2",
+        "slot": "16:00",
+        "day": "2026-12-31",
+        "status": "confirmed"
+      },
+      {
+        "id": "V05",
+        "customer_id": "C05",
+        "technician": "T2",
+        "slot": "11:00",
+        "day": "2026-12-31",
+        "status": "booked"
+      },
+      {
+        "id": "V06",
+        "customer_id": "C06",
+        "technician": "T3",
+        "slot": "11:00",
+        "day": "2026-12-31",
+        "status": "booked"
+      },
+      {
+        "id": "V07",
+        "customer_id": "C07",
+        "technician": "T1",
+        "slot": "14:00",
+        "day": "2026-12-31",
+        "status": "booked"
+      },
+      {
+        "id": "V08",
+        "customer_id": "C08",
+        "technician": "T2",
+        "slot": "14:00",
+        "day": "2026-12-31",
+        "status": "booked"
+      },
+      {
+        "id": "V09",
+        "customer_id": "C09",
+        "technician": "T3",
+        "slot": "14:00",
+        "day": "2026-12-31",
+        "status": "booked"
+      },
+      {
+        "id": "V10",
+        "customer_id": "C10",
+        "technician": "T1",
+        "slot": "16:00",
+        "day": "2026-12-31",
+        "status": "booked"
+      },
+      {
+        "id": "WL-W01",
+        "customer_id": "W01",
+        "technician": "T1",
+        "slot": "11:00",
+        "day": "2026-12-31",
+        "status": "pending_offer"
+      }
+    ],
+    "waiting": [
+      {
+        "customer_id": "W02",
+        "order": 2,
+        "ready": true
+      },
+      {
+        "customer_id": "W03",
+        "order": 3,
+        "ready": true
+      },
+      {
+        "customer_id": "W04",
+        "order": 4,
+        "ready": true
+      }
+    ],
+    "call_status": "reschedule",
+    "message": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule. Please share the issue, landmark and preferred time.",
+    "details": {
+      "problem": "Fridge not cooling properly",
+      "landmark": "Blue Gate",
+      "requested_slot": "16:00",
+      "ambiguous": false,
+      "urgent": false,
+      "contradiction": false,
+      "opt_out": false,
+      "question": null
+    },
+    "answer": null,
+    "faq_id": null,
+    "decision": "rescheduled",
+    "reason": "Moved to T2 at 16:00; old slot released and reserved for waitlist offer W01; awaiting confirmation.",
+    "human": false,
+    "opt_out": false,
+    "events": [
+      {
+        "node": "calling",
+        "choice": "3",
+        "status": "reschedule",
+        "duration_ms": 0.012
+      },
+      {
+        "node": "detail",
+        "details": {
+          "problem": "Fridge not cooling properly",
+          "landmark": "Blue Gate",
+          "requested_slot": "16:00",
+          "ambiguous": false,
+          "urgent": false,
+          "contradiction": false,
+          "opt_out": false,
+          "question": null
+        },
+        "faq_id": null,
+        "duration_ms": 0.624
+      },
+      {
+        "node": "waitlist_offer",
+        "event": "waitlist_offer",
+        "customer_id": "W01",
+        "visit_id": "WL-W01",
+        "technician": "T1",
+        "slot": "11:00",
+        "status": "pending_offer",
+        "duration_ms": 0.003
+      },
+      {
+        "node": "decision",
+        "action": "rescheduled",
+        "reason": "Moved to T2 at 16:00; old slot released and reserved for waitlist offer W01; awaiting confirmation.",
+        "duration_ms": 0.024
+      }
+    ],
+    "expected": null,
+    "pass": true,
+    "run_id": "2b3fefaf-ff6b-468a-b7a1-3192a20d912c",
+    "duration_ms": 5.727
+  },
+  "no_booking_before_approval": true
+}

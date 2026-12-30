@@ -7,7 +7,7 @@ flowchart TD
   B -->|Cancel, invalid key, no answer| D[Decision agent]
   C --> E[Retrieve approved FAQ; unknown -> human]
   E --> D
-  D -->|Explicit cancel| F[Release slot; FIFO ready waitlist]
+  D -->|Explicit cancel| F[Release slot; FIFO pending offer (not booked)]
   D -->|Complete details + available slot| G[Confirm or move visit atomically]
   D -->|Unclear, urgent, opt-out, full| H[Human queue; hold original slot]
   F --> I[(PostgreSQL: schedule + response + outbox)]

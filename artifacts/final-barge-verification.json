@@ -1,0 +1,111 @@
+{
+  "synthetic_input": true,
+  "activity": [
+    {
+      "stage": "Call studio",
+      "detail": "Mock booking loaded; no phone call placed.",
+      "duration_ms": null
+    },
+    {
+      "stage": "Speech recognition",
+      "detail": "3.6s local audio transcribed",
+      "duration_ms": 661.4
+    },
+    {
+      "stage": "System One (Tev1)",
+      "detail": "cancel \u00b7 raw score 0.99 (advisory)",
+      "duration_ms": 2386.2
+    },
+    {
+      "stage": "Intent",
+      "detail": "Explicit command: cancel",
+      "duration_ms": 2386.6
+    },
+    {
+      "stage": "Speech recognition",
+      "detail": "2.7s local audio transcribed",
+      "duration_ms": 205.1
+    },
+    {
+      "stage": "Confirmation",
+      "detail": "Approval was spoken over an incomplete summary; asking again.",
+      "duration_ms": null
+    },
+    {
+      "stage": "Speech recognition",
+      "detail": "2.7s local audio transcribed",
+      "duration_ms": 258.2
+    },
+    {
+      "stage": "Confirmation",
+      "detail": "Customer explicitly approved the spoken summary.",
+      "duration_ms": null
+    },
+    {
+      "stage": "LangGraph",
+      "detail": "cancelled \u2014 Explicit cancellation; released slot reserved for FIFO waitlist offer W01; awaiting confirmation.",
+      "duration_ms": 7.067
+    }
+  ],
+  "metrics": [
+    {
+      "event": "playing",
+      "seq": "0",
+      "t": 1950,
+      "rate": 1.23
+    },
+    {
+      "event": "spoke",
+      "name": "cancel",
+      "t": 2402.0999999046326
+    },
+    {
+      "event": "paused",
+      "t": 2746.9000000953674,
+      "seq": "0",
+      "time": 0.970433,
+      "duration": 6.761833,
+      "ended": false
+    },
+    {
+      "event": "playing",
+      "seq": "1",
+      "t": 9629.200000047684,
+      "rate": 1.23
+    },
+    {
+      "event": "spoke",
+      "name": "yes",
+      "t": 10079.599999904633
+    },
+    {
+      "event": "paused",
+      "t": 10425,
+      "seq": "1",
+      "time": 0.970124,
+      "duration": 3.927708,
+      "ended": false
+    },
+    {
+      "event": "playing",
+      "seq": "2",
+      "t": 12902.900000095367,
+      "rate": 1.23
+    },
+    {
+      "event": "paused",
+      "t": 16083.599999904633,
+      "seq": "2",
+      "time": 3.927708,
+      "duration": 3.927708,
+      "ended": true
+    },
+    {
+      "event": "spoke",
+      "name": "yes",
+      "t": 16534.400000095367
+    }
+  ],
+  "decision": "cancelled",
+  "errors": []
+}

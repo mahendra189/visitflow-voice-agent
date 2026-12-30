@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shramii · Dispatch workbench</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><script src="/app.js" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VisitFlow · Dispatch workbench</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><script src="/app.js" defer></script></head>
 <body>
 <div class="shell">
   <aside class="rail" aria-label="Navigation">
-    <div class="brand"><span class="brand-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 9h20M6 16h12M6 23h20" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="16" r="3" fill="currentColor"/></svg></span><div>shramii<span class="brand-dot">.</span><small>Dispatch lab</small></div></div>
-    <nav><a href="#workbench" class="active"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg>Workbench</a><a href="#schedule"><svg viewBox="0 0 24 24"><path d="M4 7h16v14H4zM8 3v7M16 3v7M4 12h16"/></svg>Schedule</a><a href="#cases"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9l2 2 4-4M8 15h8"/></svg>Test cases</a></nav>
+    <div class="brand"><span class="brand-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 9h20M6 16h12M6 23h20" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="16" r="3" fill="currentColor"/></svg></span><div>VisitFlow<span class="brand-dot">.</span><small>Shramii assignment</small></div></div>
+    <nav><a href="/live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5a2 2 0 0 0-2 2c0 8 7 15 15 15a2 2 0 0 0 2-2v-3l-5-2-2 2c-3-1-5-3-6-6l2-2z"/></svg>Live call</a><a href="#workbench" class="active"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg>Workbench</a><a href="#schedule"><svg viewBox="0 0 24 24"><path d="M4 7h16v14H4zM8 3v7M16 3v7M4 12h16"/></svg>Schedule</a><a href="#cases"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9l2 2 4-4M8 15h8"/></svg>Test cases</a></nav>
     <div class="rail-footer"><span class="local-dot"></span> Local prototype<small>Mock data only. No real calls.</small></div>
   </aside>
   <main id="workbench">
-    <header class="top"><div><p class="crumb">Operations <span>/</span> Repair visits</p><h1>Visit confirmation</h1><p class="subtitle">Simulate tomorrow’s calls and see how the agents resolve each booking.</p></div><div class="header-actions"><span class="pill"><span class="local-dot"></span> Local engine</span><button class="secondary" id="reset">Reset demo</button></div></header>
+    <header class="top"><div><p class="crumb">Operations <span>/</span> Repair visits</p><h1>VisitFlow</h1><p class="subtitle">Repair-visit confirmation, scheduling and human review.</p><p class="scenario-status" id="scenarioStatus" role="status">Loading scenarios…</p></div><div class="header-actions"><span class="pill"><span class="local-dot"></span> Local engine</span><button class="secondary" id="reset">Reset demo</button></div></header>
     <div class="overview" aria-label="Simulation metrics">
       <div><span class="metric-icon">10</span><div><strong>Original visits</strong><small>Tomorrow's bookings</small></div></div>
       <div><span class="metric-icon" id="techCount">3</span><div><strong>Technicians</strong><small>Four slots each</small></div></div>
-      <div><span class="metric-icon" id="waitCount">4</span><div><strong>Waiting customers</strong><small>FIFO allocation</small></div></div>
+      <div><span class="metric-icon" id="waitCount">4</span><div><strong>Waiting customers</strong><small>FIFO offers</small></div></div>
       <div><span class="metric-icon warning" id="holdCount">0</span><div><strong>Review needed</strong><small>Held, not dispatched</small></div></div>
     </div>
     <div class="workspace">
@@ -28,7 +28,7 @@
           <label><input type="radio" name="choice" value="7"><span><b>7</b> Invalid</span></label>
           <label><input type="radio" name="choice" value="none"><span> No answer</span></label>
         </div></fieldset>
-        <div class="field"><label for="reply">Customer details <span>Hindi or English</span></label><textarea id="reply" rows="4" maxlength="2000" placeholder="Appliance issue, landmark, preferred time…"></textarea></div>
+        <div class="field"><label for="reply">Customer reply <span>Hindi or English · optional for any key</span></label><textarea id="reply" rows="4" maxlength="2000" placeholder="Appliance issue, landmark, preferred time…"></textarea></div>
         <fieldset class="mode"><legend>Extraction engine</legend><label><input type="radio" name="mode" value="baseline" checked> Deterministic baseline</label><label><input type="radio" name="mode" value="model"> Local Qwen 3.5 · 2B</label></fieldset>
         <p class="helper">Baseline is reproducible. Qwen uses the installed local model; no cloud API.</p>
         <label class="review-toggle"><input type="checkbox" id="reviewer"><span><b>System One reviewer</b><small>Optional asynchronous risk audit · no booking authority</small></span></label>
@@ -36,7 +36,7 @@
         <button class="secondary wide compare-button" id="compare">Compare baseline and Qwen</button>
       </section>
       <section class="panel output" aria-labelledby="outTitle">
-        <header class="section-head"><div><h2 id="outTitle">Agent activity</h2><p>Follow the actual graph execution and decisions.</p></div><span id="runStatus" class="tag" role="status">Ready</span></header>
+        <header class="section-head"><div><h2 id="outTitle">Agent activity</h2><p id="resultContext">Follow the actual graph execution and decisions.</p></div><span id="runStatus" class="tag" role="status">Ready</span></header>
         <div class="voice-strip">
           <div class="voice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5a2 2 0 0 0-2 2c0 8 7 15 15 15a2 2 0 0 0 2-2v-3l-5-2-2 2c-3-1-5-3-6-6l2-2z"/></svg></div>
           <div class="voice-content"><strong>Simulated voice call</strong><small id="voiceStatus" aria-live="polite">Local recording · no phone calls</small><progress id="voiceProgress" max="1" value="0" aria-label="Voice sample progress"></progress></div>
@@ -69,14 +69,15 @@
     <section class="panel schedule" id="schedule">
       <header class="section-head"><div><h2>Tomorrow’s schedule</h2><p id="scheduleSubtitle">Starting bookings, before simulation.</p></div><button id="batch" class="secondary">Run full day</button></header>
       <div class="schedule-toolbar"><div class="segmented" aria-label="Schedule snapshot"><button type="button" id="before" aria-pressed="false">Before</button><button type="button" id="after" aria-pressed="true">After</button></div><span class="quiet" id="scheduleChangeCount">No changes yet</span></div>
-      <div class="schedule-scroll"><table id="scheduleTable"><caption class="sr-only">Technicians and available time slots</caption><thead><tr><th>Technician</th><th>09:00</th><th>11:00</th><th>14:00</th><th>16:00</th></tr></thead><tbody id="scheduleBody"></tbody></table></div>
-      <div class="legend"><span><i class="status-dot booked"></i>Booked</span><span><i class="status-dot confirmed"></i>Confirmed</span><span><i class="status-dot held"></i>Human review</span><span><i class="status-dot waitlist_booked"></i>Waitlist filled</span><span><i class="status-dot free"></i>Available</span></div>
+      <div class="schedule-scroll"><table id="scheduleTable"><caption class="sr-only">Technicians and available time slots</caption><thead><tr><th scope="col">Tech</th><th scope="col">09:00</th><th scope="col">11:00</th><th scope="col">14:00</th><th scope="col">16:00</th></tr></thead><tbody id="scheduleBody"></tbody></table></div>
+      <div class="legend"><span><i class="status-dot booked"></i>Booked</span><span><i class="status-dot confirmed"></i>Confirmed</span><span><i class="status-dot held"></i>Held for review</span><span><i class="status-dot pending_offer"></i>Pending offer</span><span><i class="status-dot waitlist_booked"></i>Waitlist booked</span><span><i class="status-dot free"></i>Available</span><span><i class="status-dot changed"></i>Changed</span></div>
+      <section class="waitlist-panel" aria-labelledby="waitlistTitle"><h3 id="waitlistTitle">Waiting customers</h3><div class="waitlist-cards" id="waitingCards"></div></section>
       <div class="schedule-diff" id="scheduleDiff" hidden><h3>What changed</h3><div id="diffRows"></div></div>
-      <div id="reviewQueue" hidden><h3>Human review queue <span id="queueCount" class="tag"></span></h3><div class="log-list" id="queueRows"></div></div>
+      <section id="reviewQueue" class="queue-panel" aria-labelledby="queueTitle"><h3 id="queueTitle">Human review queue <span id="queueCount" class="tag">0</span></h3><div class="log-list" id="queueRows"><p class="quiet">No cases awaiting review.</p></div></section>
       <div id="batchLog" hidden><h3>Full-day outcomes</h3><div class="log-list" id="batchRows"></div></div>
     </section>
     <section class="panel cases" id="cases">
-      <header class="section-head"><div><h2>Required scenarios</h2><p>Eight independent tests, each starting from the same schedule.</p></div><button class="secondary" id="testAll">Run all 8 tests</button></header>
+      <header class="section-head"><div><h2>Required scenarios</h2><p>Eight independent tests. Each starts from the same schedule; results appear after a run.</p></div><button class="secondary" id="testAll">Run all 8 tests</button></header>
       <div id="caseList" class="case-list"></div>
     </section>
     <footer>Local demonstration · LangGraph + LangChain · Database persistence verified separately with the CLI.</footer>

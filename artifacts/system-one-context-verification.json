@@ -1,0 +1,44 @@
+{
+  "synthetic_or_user_supplied_text_only": true,
+  "results": [
+    {
+      "phrase": "We will confirm it.",
+      "choice": "1",
+      "phase": "problem",
+      "system_one": [
+        {
+          "stage": "System One (Tev1)",
+          "detail": "confirm \u00b7 raw score 0.99 (advisory)",
+          "duration_ms": 360.7
+        }
+      ],
+      "no_booking_change": true
+    },
+    {
+      "phrase": "We'll be home tomorrow.",
+      "choice": "1",
+      "phase": "problem",
+      "system_one": [
+        {
+          "stage": "System One (Tev1)",
+          "detail": "confirm \u00b7 raw score 0.98 (advisory)",
+          "duration_ms": 274.5
+        }
+      ],
+      "no_booking_change": true
+    },
+    {
+      "phrase": "Can we do a little later?",
+      "choice": "3",
+      "phase": "problem",
+      "system_one": [
+        {
+          "stage": "System One (Tev1)",
+          "detail": "reschedule \u00b7 raw score 0.97 (advisory)",
+          "duration_ms": 240.3
+        }
+      ],
+      "no_booking_change": true
+    }
+  ]
+}

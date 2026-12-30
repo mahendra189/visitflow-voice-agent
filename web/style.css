@@ -12,3 +12,57 @@
 .schedule-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 6px 8px}.segmented{display:flex;border:1px solid #c5d6ce;border-radius:10px;padding:3px;gap:3px;background:#f0f5f2}.segmented button{padding:6px 13px;min-height:36px;border:0;border-radius:7px;background:transparent;color:#435f54;font-size:12px}.segmented button[aria-pressed=true]{background:white;box-shadow:0 1px 2px #173e3718;color:var(--accent);font-weight:750}.schedule-diff{margin-top:14px;padding:12px 15px;background:#f2f7f3;border:1px solid var(--line);border-radius:10px}.schedule-diff h3{margin:0 0 8px}.diff-row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid #dce7de;padding:7px 0;font-size:12px;line-height:1.5}.diff-row:first-child{border-top:0}.diff-row b{white-space:nowrap}.diff-row span{color:#3f6455;text-align:right}.queue-strip{border-radius:10px;background:#fff4df;border:1px solid #e7cc9e;padding:10px 13px;margin-top:8px;font-size:13px;line-height:1.5;color:#6e4811}.queue-strip b{display:block;margin-bottom:4px}.queue-strip small{color:#765521;display:block;font-size:12px}
 @media(max-width:660px){.compare-grid{grid-template-columns:1fr}.voice-content strong{font-size:13px}.voice-icon{width:34px;height:34px}.voice-play{padding:7px 10px}.schedule-toolbar{margin:0 0 8px}.diff-row span{text-align:left}.diff-row{display:grid;gap:3px}.trace-row small{font-size:12px}}@media(prefers-reduced-motion:reduce){.primary:active:not(:disabled){transform:none;box-shadow:0 1px 0 #0e5046}}
 .review-toggle{display:flex;align-items:center;gap:10px;border:1px solid #bfd2cb;background:#eef5f1;border-radius:10px;padding:12px;margin:0 0 14px;cursor:pointer;min-height:50px}.review-toggle input{accent-color:var(--accent);width:19px;height:19px;flex:none}.review-toggle b{display:block;font-size:13px}.review-toggle small{display:block;font-size:11px;color:var(--muted);margin-top:3px}.review-panel{margin-top:16px;border:1px solid #c6dcdc;background:#f2f7f7;border-radius:12px;padding:15px}.review-heading{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}.review-heading h3{font-size:15px;margin:0 0 4px}.review-heading p{color:var(--muted);font-size:12px;margin:0}.review-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-radius:9px;background:white;border:1px solid #d1e1df;padding:12px}.review-summary>div+div{border-left:1px solid #d1e1df;padding-left:12px}.review-summary small,.review-summary strong{display:block}.review-summary small{font-size:11px;color:var(--muted)}.review-summary strong{font-size:14px;text-transform:capitalize;margin-top:5px}.review-alert{font-size:12px;background:#e7f0ea;border-radius:8px;padding:9px 11px;color:#315b47;line-height:1.5}.warning-review{background:#fff0d8;color:#77490d}.risk-list{display:grid;gap:9px;margin:14px 0}.risk-row>div{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:5px}.risk-row>div span{font-variant-numeric:tabular-nums;color:var(--muted)}.risk-row progress{display:block;width:100%;height:6px;accent-color:#52866c}.risk-row.flagged progress{accent-color:#bc8133}.risk-row.flagged>div span{color:#8d560c;font-weight:700}.review-benchmark{font-size:11px;color:#536a62;line-height:1.55;background:white;border-radius:8px;padding:9px;margin:12px 0 0}.review-benchmark:empty{display:none}
+
+/* Assignment review: readable outcomes, genuine before/after differences, compact mobile schedule. */
+.scenario-status{margin:10px 0 0;color:#24594c;font-weight:650;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.case-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.case-row,.case-row:first-child{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:15px;border:1px solid #cbdad3;border-radius:11px;background:#f7faf8;min-width:0}
+.case-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.case-heading strong{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.case-details p,.case-outcome p{margin:5px 0;color:var(--ink);line-height:1.5;font-size:13px;overflow-wrap:anywhere}
+.case-details small{font-size:12px;color:var(--muted)}
+.case-outcome{border-top:1px solid #cbdad3;padding-top:10px;margin-top:10px}
+.case-row button{align-self:flex-start;min-height:40px}
+.badge{font-weight:750;color:#3a5148;background:#e7eeea}
+.badge.pass{background:#dcefe3;color:#195238}.badge.fail{background:#ffe9e3;color:#812c22}
+.decision-badge{display:inline-flex;align-items:center;max-width:100%;width:fit-content;font-weight:750;font-size:11px;letter-spacing:.04em;padding:5px 8px;border-radius:5px;line-height:1.3;color:#344f59;background:#e3edf2;white-space:normal}
+.decision-badge.human{color:#67410d;background:#fce6bd}.decision-badge.confirmed{color:#184f37;background:#d9efe1}.decision-badge.rescheduled{color:#204f71;background:#deedf8}.decision-badge.cancelled{color:#812c22;background:#fce6e3}.decision-badge.pending_offer{color:#513482;background:#eee6fa}
+.outcome strong,.compare-card strong{display:block;margin-top:6px}.outcome>div:last-child{min-width:0}.offer-summary{border-top:1px solid #a6cbbc;margin-top:12px;padding-top:10px}
+td .slot.pending_offer{background:#eee6fa;color:#513482;border-color:#bfa8df}td .slot.pending_offer small{color:#513482}
+td .slot.waitlist_booked{background:#e0edf9;color:#204f71;border-color:#9fbdda}td .slot.waitlist_booked small{color:#204f71}
+td .slot.empty-slot,td .slot.empty-slot small{color:#53675f}
+td .slot.changed{outline:2px solid #176d61;outline-offset:1px}.changed-label{display:block;font-size:10px;font-weight:750;color:#1b5145;margin-top:4px}
+.status-dot.pending_offer{background:#dacbf0;border-color:#8a61ba}.status-dot.waitlist_booked{background:#c1daf0;border-color:#5b87b2}.status-dot.changed{background:white;outline:2px solid #176d61;outline-offset:1px}
+.waitlist-panel,.queue-panel{margin-top:16px;border:1px solid #cbdad3;background:#f7faf8;border-radius:10px;padding:13px}
+.waitlist-panel h3,.queue-panel h3{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.waitlist-cards{display:flex;flex-wrap:wrap;gap:8px}.waitlist-customer{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:1px solid #9fbdda;background:#e0edf9;color:#204f71;border-radius:7px;font-size:12px}
+.queue-strip .decision-badge,.log-row .decision-badge{margin:4px 0}
+.node.skipped{opacity:1;background:#f2f5f3;border-style:dashed}.node.skipped b,.node.skipped small{color:#4e645c}
+.crumb span,.field textarea::placeholder{color:#52645d}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.choices input:focus-visible+span{outline:3px solid #10584e;outline-offset:3px}
+@media(max-width:660px){
+ .case-list{grid-template-columns:minmax(0,1fr)}
+ .case-row{padding:13px}
+ .section-head{flex-wrap:wrap}
+ .section-head>div{min-width:0}
+ .section-head button{white-space:normal}
+ .brand{font-size:18px}.brand-icon{flex:none}
+ .field label span{display:block;margin:4px 0 0}
+ .workspace{grid-template-columns:minmax(0,1fr)}
+ .graph{grid-template-columns:minmax(0,1fr) 6px minmax(0,1fr) 6px minmax(0,1fr);gap:3px}
+ .node{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 3px;min-width:0}
+ .node b{font-size:12px;white-space:normal}.node small{font-size:10px;overflow-wrap:anywhere}
+ .schedule-scroll{overflow:visible}
+ #scheduleTable{min-width:0;width:100%;border-spacing:3px;table-layout:fixed}
+ #scheduleTable thead th:first-child{width:12%}
+ #scheduleTable th{font-size:10px;padding:3px 0;text-align:center;overflow-wrap:anywhere}
+ #scheduleTable td .slot{padding:5px 3px;min-height:72px;text-align:center;overflow-wrap:anywhere}
+ #scheduleTable td .slot b{font-size:11px}
+ #scheduleTable td .slot small{font-size:10px;margin-top:4px}
+ .changed-label{font-size:9px}
+ .schedule-toolbar{flex-wrap:wrap}
+ .voice-strip{gap:7px;padding:9px}.voice-icon{width:30px;height:30px}
+ .header-actions button,.compare-button{white-space:normal}
+ .log-row{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.primary:active:not(:disabled),button:active:not(:disabled){transform:none}}

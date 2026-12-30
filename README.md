@@ -1,83 +1,70 @@
-# VisitFlow | Repair visit confirmation agent
+# VisitFlow — Shramii Voice AI Agent
 
-A LangGraph-based interview-assignment prototype for ten synthetic home-appliance repair visits, three technicians and four waiting customers. No real calls, customer information, cloud deployment or client code. Designed for a reproducible text simulation rather than a production dialer.
+**Mahendrakumar Nimbaram Suthar** · AI/ML internship assignment
 
-## Demo and results
-- [Three-minute walkthrough (MP4)](artifacts/Shramii_Assignment_Demo_v2.mp4) — real local UI and synthetic data.
-- **52 automated tests passed** on this release snapshot.
-- [Workbench preview](artifacts/Shramii_Hybrid_Workbench.png) · [Architecture](docs/FLOW.md) · [Integration plan](docs/INTEGRATION.md).
+A reproducible, local prototype for ten synthetic appliance repair appointments, three technicians and four waiting customers. It demonstrates safe confirmation, cancellation and rescheduling with three cooperating LangGraph agents. The required text simulator works without paid APIs or speech weights. The interruptible microphone demo is optional; no real phone calls or customer data.
 
-## Quick start (macOS; Python 3.12)
+## Run the assignment
+Python 3.12, uv:
 ```sh
 uv sync --python 3.12
 uv run pytest -q
 uv run python -m src.main
 uv run python -m src.main --batch --output artifacts/batch-results.json
-```
-
-The default uses deterministic extraction through a LangChain prompt and Pydantic parser for repeatable tests. It does **not** claim an LLM inference. For real local LLM inference, run:
-```sh
-ollama list
-uv run python -m src.main --case success_hindi --model qwen3.5:2b --output artifacts/local-model.json
-```
-The local LLM proposes fields, but safety flags, slot availability and database constraints remain deterministic. If the model is unavailable or outputs invalid JSON, the case is handed to a human. No audio/STT or telephony is required by the assignment.
-
-## Actual PostgreSQL + MongoDB
-The isolated demo uses existing local `initdb`, `pg_ctl`, `psql` and `mongod` binaries. It binds the project-owned instances to loopback on 55432 and 57017; data stays in ignored `.local-db/`. **Never point the snapshot demo at a production database**; it replaces its own demo schedule.
-```sh
-./scripts/start_db.sh
-uv run python -m src.main --db
-uv run python -m src.main --db --batch --output artifacts/batch-results.json
-psql -h 127.0.0.1 -p 55432 -d shramii_demo -c "SELECT technician,slot,id,status FROM visits WHERE visit_day=CURRENT_DATE+1 AND status<>'cancelled' ORDER BY technician,slot;"
-./scripts/stop_db.sh
-```
-MongoDB query and example document:
-```python
-from pymongo import MongoClient
-logs=MongoClient("mongodb://127.0.0.1:57017").shramii_demo.agent_logs
-print(logs.find_one({"_id":"03_contradiction"}))
-print(list(logs.find({"human": True},{"_id":1,"reason":1})))
-```
-
-PostgreSQL holds normalized customers, technicians, visits, waitlist, call response records and final schedule. A partial unique index on technician/date/time excludes canceled reservations and blocks collisions, including concurrent insert attempts. MongoDB holds variable transcripts, extraction JSON, event lists and decision logs. A PostgreSQL transactional outbox with idempotent Mongo upsert avoids pretending cross-database transactions are atomic. In this demo cases run sequentially and replace a synthetic snapshot; a real integration would reserve/release individual visits in a row-locked transaction and use the outbox worker asynchronously.
-
-## LangSmith (optional upload; mock data only)
-No secrets are bundled. To generate two genuine hosted runs, configure your own LangSmith API key (never paste it into source or commit it):
-```sh
-# Set your key privately in the current shell; choose the endpoint for your region.
-export LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com
-./scripts/trace_pair.sh
-```
-Verify both run IDs in the `shramii-mock-voice` LangSmith project. Share links manually only after checking synthetic content. The human-handoff run is a failed customer confirmation, **not** an unhandled system error; a failed model call test may be run separately via unavailable model and inspected. Local JSON traces are not hosted LangSmith links.
-
-## Flow / acceptance
-- Calling agent records DTMF, invalid key and no-answer; routes confirmation/reschedule to Detail.
-- Detail extracts issue/landmark/exact time, checks FAQ/price references and flags ambiguity, safety, contradictory response or DNC.
-- Decision agent changes clear cancellations/confirmed reschedules, takes oldest *ready* waitlist entry for released slots; preserves unresolved slots as held and routes them to a human.
-- All eight mandated edge cases are isolated regression tests; batch processes all ten visits on a shared schedule. Held entries reserve capacity but should not be dispatched.
-- 10 bilingual labeled training examples in data/extraction.jsonl, not used to train anything.
-- See docs/INTEGRATION.md and docs/FLOW.md; artifacts contain runner outputs, not claimed production metrics.
-
-## Presenting it
-Explain why LLMs interpret language but cannot authorize schedule mutations; why invalid/ambiguous cases stay held; why a SQL unique index is authoritative; and what a failure between PostgreSQL commit and Mongo delivery looks like. The default baseline is intentionally conservative, not open-ended multilingual NLU. Local model accuracy is limited; validate against unseen replies before using real data.
-
-Interactive text demo: `uv run python -m src.main --interactive --model qwen3.5:2b`. Use synthetic values only. For one successful hosted model run and one deliberately failed model call followed by safe handoff, use `./scripts/trace_pair.sh` after configuring a LangSmith API key privately. This script does not share public links on its own.
-
-## Interactive web workbench
-```sh
 uv run python -m src.web --port 8766
 ```
-Open http://127.0.0.1:8766. Run a selected scenario, enter an original mock reply, choose baseline or local Qwen, run the full day or all eight independent cases, inspect extracted JSON and actual graph event history. The browser uses the actual LangGraph engine through a loopback-only HTTP API. Browser runs are in-memory simulations; the PostgreSQL/MongoDB verification remains the CLI workflow above. No live calls, external services or trace upload.
+Open http://127.0.0.1:8766. Run an individual scenario, compare extraction, run all eight mandatory cases or run the shared ten-call day. The default is a deterministic LangChain/Pydantic extraction path for reproducibility, not a claim of generative inference.
 
-## Hardening and review
-See docs/AUDIT_PLAN.md, docs/ADR-001.md, docs/shramii-voice-agent-threat-model.md and docs/SECURITY_REVIEW.md. The SQL `call_responses` table represents the current demonstration snapshot; `call_events` retains the immutable per-run history, and `audit_outbox` retains undelivered events. Both database destinations and server data directories are checked before writes. Run `uv run python -m scripts.retry_outbox` with the isolated instances running to retry a pending MongoDB delivery. The web server is local-only and validates input, host/origin, and one concurrent simulation; do not expose it publicly.
+For genuine local English/Hindi structured extraction, run Ollama locally with `qwen3.5:2b` installed, then:
+```sh
+uv run python -m src.main --case success_hindi --model qwen3.5:2b
+```
 
-### Interview experience enhancements
-- **Voice sample:** play a pre-rendered on-device synthetic greeting and matching branch with actual audio playback progress. Fixed simulated recordings only, no microphone, live telephony, cloud voice, or customer audio.
-- **Execution timeline:** actual per-node wall-clock timings, total graph invocation duration, readable decisions and optional raw JSON.
-- **Engine comparison:** run the deterministic baseline and local Qwen on exactly the same mock reply with separate fresh schedules; compare structured extracts, decisions and observed latency. A single comparison is not a benchmark or general accuracy measure.
-- **Before/after:** actual slot changes with status labels, a human-review queue with specific handoff reasons, and ten-call batch outcomes.
-- **QA:** `uv run pytest -q` (52 passing on the release snapshot); run the local web server, then `uv run --with playwright python scripts/browser_check.py` and `uv run --with playwright python scripts/experience_check.py`. The browser test confirms real comparison, timing, schedule differences, UI queue, local audio playback, mobile overflow and no page errors.
+## Architecture / safety
+- **Calling:** record keypad, invalid responses, no answer; route cancellation or detail collection.
+- **Detail:** LangChain structured output, grounding checks, approved FAQ retrieval; extract issue, landmark and supported time in Hindi/English.
+- **Decision:** deterministic policy checks urgency, contradictions, ambiguity, opt-out and technician capacity. A cancellation/move releases the old slot for a FIFO **pending offer**, which reserves capacity without confirming a waitlist booking. The future customer-confirmation integration is described in the design. Human-review cases retain/hold the original slot.
+- PostgreSQL unique active technician/day/time constraint includes pending offers; MongoDB receives transcripts, extracted JSON and decision logs through a durable, retryable SQL outbox. The demo replaces its own synthetic snapshot; it is not a production scheduler.
+- The web workbench is local-only. Browser simulations do not persist to the databases; use the CLI for database evidence.
 
-### Experimental System One quality review
-Enable **System One reviewer** in the local web workbench. The deterministic booking decision is rendered first; the optional independent review of the same synthetic reply arrives asynchronously and does not alter the result. For a CLI graph demonstration, use `uv run python -m src.main --case success_hindi --model qwen3.5:2b --reviewer`. Tev1 scores are advisory and not calibrated safety probabilities. Run `uv run python -m scripts.benchmark_systemone` to reproduce the fixed 18-case synthetic evaluation; actual results are in artifacts/systemone-benchmark.json. See docs/ADR-002-system-one.md for why the model stays shadow-only and why interleaved cold latency matters. Review results are not hosted LangSmith traces.
+[Agent flow](docs/FLOW.md) · [Integration design](docs/INTEGRATION.md) · [Security considerations](docs/SECURITY_REVIEW.md) · [Optional live demo](docs/LIVE_VOICE.md)
+
+## Real database verification
+Use locally installed initdb, pg_ctl, psql and mongod. These scripts create only dedicated project-owned database instances on loopback, ports 55432 and 57017.
+```sh
+./scripts/start_db.sh
+uv run python -m src.main --db --batch --output artifacts/batch-results.json
+psql -h 127.0.0.1 -p 55432 -d shramii_demo -c "SELECT technician,slot,id,status FROM visits WHERE visit_day=CURRENT_DATE+1 AND status<>'cancelled' ORDER BY technician,slot;"
+```
+MongoDB example:
+```python
+from pymongo import MongoClient
+logs = MongoClient("mongodb://127.0.0.1:57017").shramii_demo.agent_logs
+print(logs.find_one({"_id": "batch_03"}))
+print(list(logs.find({"human": True}, {"_id": 1, "reason": 1})))
+```
+Stop the dedicated instances with `./scripts/stop_db.sh`. Never connect the snapshot demo to a production database.
+
+## Results (final local snapshot)
+- **95 tests passed** ([pytest output](artifacts/pytest.txt)).
+- **8/8 mandatory cases** returned human; both success cases passed ([independent results](artifacts/results.json)).
+- **10/10 shared batch cases** passed ([batch](artifacts/batch-results.json)): two pending offers, five human-review holds.
+- Real PostgreSQL/MongoDB run: **10 call responses, 5 human handoffs, 2 pending offers, duplicate pending slot rejected, zero pending outbox** ([DB check](artifacts/final-db-check.json), [SQL schedule](artifacts/database_demo.json), [Mongo document](artifacts/mongo-example.json)).
+- [10 manually labeled bilingual extraction examples](data/extraction.jsonl), no fine-tuning.
+- [Three-minute narrated walkthrough](artifacts/VisitFlow_Final_Demo.mp4), based on actual screenshots and results.
+- [Browser screenshots](artifacts/Shramii_Workbench_Tests.png) · [Live voice screenshot](artifacts/VisitFlow_Live_Desktop.png) · [Synthetic interruption test](artifacts/final-barge-verification.json).
+
+## Hosted LangSmith evidence
+These two hosted traces were generated on the earlier verified 52-test snapshot, not the final 95-test snapshot. The final local regression outputs above cover subsequent changes.
+- [Successful model-backed reschedule](https://aws.smith.langchain.com/public/e8321683-b668-4af7-87db-57393da1eaec/r/39310d68-0a1c-4c06-83a6-a9a35af07cb7?start_time=2026-12-29T12%3A15%3A36.760448Z)
+- [Failed model call and safe human handoff](https://aws.smith.langchain.com/public/e7cfb670-f5ac-4aab-910a-2df55790465a/r/84ee2f96-2aec-4c10-9a54-2a899ba2c45f?start_time=2026-12-29T12%3A15%3A48.880719Z)
+
+No key or secrets are included. To generate your own traces, configure your LangSmith API key privately and run `scripts/trace_pair.sh`. Trace upload is opt-in. Local JSON artifacts are not hosted trace links.
+
+## Optional local voice
+See [LIVE_VOICE.md](docs/LIVE_VOICE.md). Open `/live` in the local browser, choose a synthetic appointment and click Start voice call to allow the microphone. Whisper handles English/Hindi speech; Tev1 System One classifies conversational intent; Qwen proposes grounded detail fields; KittenTTS speaks the prompt. Intent scores are advisory, not calibrated probabilities. Speech interrupts playback. Booking mutations still require the completed summary and explicit confirmation. The audio pipeline is interruptible turn-based inference, not real-time full-duplex streaming.
+
+Model weights, virtual environment, database directories, local recordings and private environment values are excluded. Earlier local model/review and browser evidence files document their corresponding experiments. Scripts for previous walkthroughs are historical; the final video was rendered from the verified final evidence.
+
+## Limits and next steps
+Only synthetic scheduling. The waitlist offer is reserved but its later confirmation requires a separate customer-contact integration; no automatic booking is claimed. A production integration needs consent, persistent opt-out across future snapshots, signed webhooks, row-level locking, per-visit transactions, access controls, retention limits and validation on unseen speech. Real microphone/speaker echo performance varies by device; the included synthetic browser check does not establish real-world accuracy.

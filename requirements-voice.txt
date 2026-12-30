@@ -1,0 +1,3 @@
+# Optional local-only speech recognition, tested on Apple Silicon.
+sherpa-onnx==1.13.8
+numpy==2.6.0

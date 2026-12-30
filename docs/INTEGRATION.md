@@ -6,7 +6,7 @@
 | Booking API | `GET /visits?date=tomorrow`: ID, customer opt-in, technician and time. `POST /confirmation-jobs`: visit IDs and idempotency key. |
 | Telephony adapter | Outbound call only for consenting customers. Signed `POST /webhooks/call-event` receives call ID, event ID, status or DTMF. A speech adapter supplies text transcript if available. |
 | Agent service | Validate/normalize event, load latest booking version, run LangGraph. Return structured decision and audit reason. |
-| Booking mutation | `PATCH /visits/{id}` with expected version + idempotency key, transaction; explicit cancellation/rebooking only. |
+| Booking mutation | `PATCH /visits/{id}` with expected version + idempotency key, transaction; explicit cancellation/rebooking only; reserve a pending waitlist offer and require customer acceptance before confirmation. |
 | Human queue | `POST /review-tasks` for unclear, urgent, full, unknown FAQ and opt-out; holds reservation and disables automatic dispatch. |
 | PostgreSQL | customers, technicians, visits (unique active tech/date/slot), waiting_list (priority), call_responses, outbox. In production row-lock affected visits and waitlist; retry conflict after reread. |
 | MongoDB | transcripts, extraction JSON, FAQ IDs, graph event and decision logs; unique case/event ID and retryable outbox delivery. |

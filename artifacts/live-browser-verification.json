@@ -1,0 +1,10 @@
+{
+  "synthetic_microphone": true,
+  "auto_silence_capture": true,
+  "no_booking_before_confirmation": true,
+  "wav_yes_confirmation": "cancelled",
+  "pending_offer": true,
+  "mobile_no_overflow": true,
+  "page_errors": [],
+  "transcript": "Repair agent\n\nHello. Your repair visit is tomorrow at nine A M. Tell me in a sentence: do you want to confirm, cancel, or change the time?\n\nCustomer · transcribed\n\nby repair visit\n\nRepair agent\n\nI couldn't determine your choice. Try a complete sentence, like: I want to cancel my visit. Or say confirm, cancel, or reschedule.\n\nCustomer · transcribed\n\nI would like to cancel my repair visit.\n\nRepair agent\n\nYou want to cancel your repair visit. Please say yes to confirm this request, or no.\n\nCustomer · transcribed\n\nYes, that is correct.\n\nRepair agent\n\nYour visit is cancelled. Thank you."
+}

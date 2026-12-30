@@ -1,52 +1,42 @@
 {
-  "_id": "03_contradiction",
+  "_id": "batch_07",
   "answer": null,
-  "case_id": "03_contradiction",
+  "call_status": "safety_handoff",
+  "case_id": "batch_07",
+  "choice": "1",
   "decision": "human",
   "details": {
-    "urgent": false,
+    "urgent": true,
     "opt_out": false,
-    "problem": null,
-    "landmark": null,
-    "question": null,
     "ambiguous": false,
-    "contradiction": true,
-    "requested_slot": null
+    "contradiction": false
   },
+  "event_id": "35f0695f-6b3f-4385-aa42-7c0b91384395",
   "events": [
     {
       "node": "calling",
       "choice": "1",
-      "status": "confirmed"
-    },
-    {
-      "node": "detail",
-      "faq_id": null,
-      "details": {
-        "urgent": false,
-        "opt_out": false,
-        "problem": null,
-        "landmark": null,
-        "question": null,
-        "ambiguous": false,
-        "contradiction": true,
-        "requested_slot": null
-      }
+      "status": "safety_handoff",
+      "duration_ms": 0.004
     },
     {
       "node": "decision",
       "action": "human",
-      "reason": "Confirmation conflicts with availability; clarify before changing booking."
+      "reason": "Potential safety issue; urgent human handoff, no autonomous dispatch.",
+      "duration_ms": 0.049
     },
     {
       "node": "human_handoff",
       "queued": true,
-      "reason": "Confirmation conflicts with availability; clarify before changing booking."
+      "reason": "Potential safety issue; urgent human handoff, no autonomous dispatch.",
+      "duration_ms": 0.001
     }
   ],
   "faq_id": null,
   "human": true,
-  "reason": "Confirmation conflicts with availability; clarify before changing booking.",
-  "reply": "Actually, I will not be home",
-  "visit_id": "V01"
+  "opt_out": false,
+  "reason": "Potential safety issue; urgent human handoff, no autonomous dispatch.",
+  "reply": "Problem: burning smell; landmark: Park; time: 14:00",
+  "reviewer": null,
+  "visit_id": "V07"
 }

@@ -12,3 +12,5 @@ artifacts/video/
 artifacts/web-server.log
 
 artifacts/video-review/
+
+.local-models/

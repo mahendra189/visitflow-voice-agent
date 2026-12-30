@@ -1,0 +1,7 @@
+{
+  "call_responses": 10,
+  "pending_offers": 2,
+  "human_handoffs": 5,
+  "duplicate_pending_slot": "rejected",
+  "pending_outbox": 0
+}

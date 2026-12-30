@@ -1,15 +1,22 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const state={seed:null,presets:[],busy:false,last:null,tests:new Map(),source:"Starting bookings, before simulation.",view:"after",voiceClips:[],voiceIndex:0,voicePlaying:false};
-const labels={confirmed:"Visit confirmed",cancelled:"Visit cancelled",rescheduled:"Visit rescheduled",human:"Human review needed"};
-const statuses={booked:"Booked",confirmed:"Confirmed",held:"Human review",waitlist_booked:"Waitlist filled",cancelled:"Cancelled"};
+const labels={confirmed:"Visit confirmed",cancelled:"Visit cancelled",rescheduled:"Visit rescheduled",human:"Human review needed",pending_offer:"Waitlist offer pending"};
+const statuses={booked:"Booked",confirmed:"Confirmed",held:"Held",pending_offer:"Pending offer",waitlist_booked:"Waitlist booked",cancelled:"Cancelled"};
+const motion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth";
+function decisionBadge(action){return el("span",(action||"unknown").replaceAll("_"," ").toUpperCase(),"decision-badge "+(action||"unknown"));}
+function scenarioStatus(){
+ const p=state.presets.find(x=>x.id===$("preset").value);if(!p)return;
+ const same=$("visit").value===p.visit_id&&(selected("choice")===(p.choice??"none"))&&$("reply").value===p.reply;
+ $("scenarioStatus").textContent="Scenario: "+p.name+(same?"":" · modified reply")+" · "+(selected("mode")==="model"?"Local Qwen":"Baseline");
+}
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
 function selected(name){return document.querySelector('input[name="'+name+'"]:checked')?.value}
 function setChoice(v){const radio=document.querySelector('input[name="choice"][value="'+(v===null?"none":v)+'"]');if(radio)radio.checked=true;}
 function fillPreset(id){stopVoice();const p=state.presets.find(x=>x.id===id);if(!p)return;$("preset").value=id;$("visit").value=p.visit_id;setChoice(p.choice);$("reply").value=p.reply;updateReply(); }
-function updateReply(){const key=selected("choice");$("reply").disabled=!["1","3"].includes(key);$("reply").placeholder=$("reply").disabled?"This response does not require details.":"Appliance issue, landmark, preferred time…";}
-function clearOutcome(){stopVoice();state.last=null;state.view="after";state.source="Starting bookings, before simulation.";$("timeline").hidden=true;$("reviewPanel").hidden=true;$("comparison").hidden=true;$("scheduleDiff").hidden=true;$("reviewQueue").hidden=true;$("scheduleChangeCount").textContent="No changes yet";$("before").setAttribute("aria-pressed","false");$("after").setAttribute("aria-pressed","true");$("runStatus").textContent="Ready";$("decision").className="outcome empty";$("decision").replaceChildren(el("div","○","outcome-icon"),el("div"));const body=$("decision").lastChild;body.append(el("strong","Ready to simulate"),el("p","Choose a customer response and run the graph to see the result here."));$("transcript").replaceChildren(el("p","No call has been simulated yet.","quiet"));$("json").textContent="—";$("events").textContent="—";$("error").hidden=true;document.querySelectorAll(".node").forEach(n=>n.classList.remove("executed","skipped"));}
-function renderSchedule(visits,waiting,source,changed){
+function updateReply(){$("reply").disabled=state.busy;scenarioStatus();}
+function clearOutcome(){stopVoice();state.last=null;state.view="after";state.source="Starting bookings, before simulation.";$("timeline").hidden=true;$("reviewPanel").hidden=true;$("comparison").hidden=true;$("scheduleDiff").hidden=true;$("queueRows").replaceChildren(el("p","No cases awaiting review.","quiet"));$("queueCount").textContent="0";$("scheduleChangeCount").textContent="No changes yet";$("before").setAttribute("aria-pressed","false");$("after").setAttribute("aria-pressed","true");$("runStatus").textContent="Ready";$("resultContext").textContent="Follow the actual graph execution and decisions.";$("decision").className="outcome empty";$("decision").replaceChildren(el("div","○","outcome-icon"),el("div"));const body=$("decision").lastChild;body.append(el("strong","Ready to simulate"),el("p","Choose a customer response and run the graph to see the result here."));$("transcript").replaceChildren(el("p","No call has been simulated yet.","quiet"));$("json").textContent="—";$("events").textContent="—";$("error").hidden=true;document.querySelectorAll(".node").forEach(n=>n.classList.remove("executed","skipped"));}
+function renderSchedule(visits,waiting,source,highlight=false){
  $("waitCount").textContent=waiting.length;
  $("holdCount").textContent=visits.filter(v=>v.status==="held").length;
  $("scheduleSubtitle").textContent=source;
@@ -19,26 +26,41 @@ function renderSchedule(visits,waiting,source,changed){
    for(const slot of ["09:00","11:00","14:00","16:00"]){
      const visit=visits.find(v=>v.technician===tech&&v.slot===slot&&v.status!=="cancelled");
      const td=el("td");const card=el("div",undefined,"slot "+(visit?visit.status:"empty-slot"));
-     if(visit){card.append(el("b",visit.id),el("small",statuses[visit.status]||visit.status));if(changed?.includes(visit.id))card.classList.add("changed");}
+     if(visit){card.append(el("b",visit.id),el("small",statuses[visit.status]||visit.status));}
      else card.append(el("small","Available"));
+     if(highlight&&slotLabel(activeAt(state.seed.visits,tech,slot))!==slotLabel(visit)){
+        card.classList.add("changed");card.append(el("span","Changed","changed-label"));
+     }
      td.append(card);tr.append(td);
    }
    body.append(tr);
  }
+ const waitingCards=$("waitingCards");waitingCards.replaceChildren();
+ for(const w of [...waiting].sort((a,b)=>a.order-b.order)){
+   const item=el("span",undefined,"waitlist-customer");item.append(el("b",w.customer_id),el("small",w.ready?"Ready · #"+w.order:"Not ready"));waitingCards.append(item);
+ }
+ if(!waiting.length)waitingCards.append(el("p","No customers remaining on the waitlist.","quiet"));
 }
 function renderCases(){
  const list=$("caseList");list.replaceChildren();
  for(const p of state.presets.filter(x=>x.id.startsWith("0"))){
-   const row=el("div",undefined,"case-row");const desc=el("div");desc.append(el("strong",p.name),el("small",p.reply||("Keypad: "+(p.choice??"No answer"))));
-   const r=state.tests.get(p.id);const badge=el("span",r?(r.pass?"Pass":"Needs review"):"Expected: review","badge "+(r?(r.pass?"pass":"fail"):""));
-   const btn=el("button","Load case","secondary");btn.type="button";btn.onclick=()=>{fillPreset(p.id);document.querySelector(".simulator").scrollIntoView({block:"start",behavior:"smooth"});$("run").focus({preventScroll:true})};
-   row.append(desc,badge,btn);list.append(row);
+   const row=el("article",undefined,"case-row");const heading=el("div",undefined,"case-heading");
+   const r=state.tests.get(p.id);
+   heading.append(el("strong",p.id.slice(0,2)+" · "+p.name),el("span",r?(r.pass?"PASS":"FAIL"):"NOT RUN","badge "+(r?(r.pass?"pass":"fail"):"")));
+   const desc=el("div",undefined,"case-details");desc.append(el("small","Key: "+(p.choice??"No answer")),el("p",p.reply||"No customer reply."),el("small","Expected: "+(p.expected||"unspecified")));
+   if(r){const outcome=el("div",undefined,"case-outcome");outcome.append(decisionBadge(r.decision),el("p",r.reason));desc.append(outcome);}
+   const btn=el("button","Load case","secondary");btn.type="button";btn.setAttribute("aria-label","Load "+p.name);btn.disabled=state.busy;
+   btn.onclick=()=>{fillPreset(p.id);document.querySelector(".simulator").scrollIntoView({block:"start",behavior:motion()});$("run").focus({preventScroll:true})};
+   row.append(heading,desc,btn);list.append(row);
  }
 }
 function resultView(r,source){
- stopVoice();state.last=r;state.source=source;state.view="after";$("before").setAttribute("aria-pressed","false");$("after").setAttribute("aria-pressed","true");renderTimeline(r);renderReview(r);renderDiff(r);if(r.review_pending)startReview(r);const human=!!r.human;const decision=$("decision");decision.className="outcome "+(human?"human":"");decision.replaceChildren();
+ stopVoice();state.last=r;state.source=source;$("resultContext").textContent=source+" · Displaying "+r.visit_id;state.view="after";$("before").setAttribute("aria-pressed","false");$("after").setAttribute("aria-pressed","true");renderTimeline(r);renderReview(r);renderDiff(r);if(r.review_pending)startReview(r);const human=!!r.human;const decision=$("decision");decision.className="outcome "+(human?"human":"");decision.replaceChildren();
  const icon=el("div",human?"!":"✓","outcome-icon");icon.setAttribute("aria-hidden","true");
- const text=el("div");text.append(el("strong",labels[r.decision]||r.decision),el("p",r.reason));decision.append(icon,text);
+ const text=el("div");text.append(decisionBadge(r.decision),el("strong",labels[r.decision]||r.decision),el("p",r.reason));
+ const offers=r.events.filter(e=>e.event==="waitlist_offer");
+ for(const offer of offers){const item=el("div",undefined,"offer-summary");item.append(decisionBadge("pending_offer"),el("p",offer.customer_id+" · "+offer.technician+" · "+offer.slot+" — reserved, awaiting customer confirmation."));text.append(item);}
+ decision.append(icon,text);
  $("runStatus").textContent=human?"Handoff":"Completed";document.querySelectorAll(".node").forEach(n=>{n.classList.toggle("executed",r.events.some(e=>e.node===n.dataset.node));n.classList.toggle("skipped",!r.events.some(e=>e.node===n.dataset.node));});
  const transcript=$("transcript");transcript.replaceChildren();
  let b=el("div",undefined,"bubble");b.append(el("b","Calling agent"),el("span",r.message||""));transcript.append(b);
@@ -46,18 +68,21 @@ function resultView(r,source){
  if(r.answer){b=el("div",undefined,"bubble");b.append(el("b","FAQ response"),el("span",r.answer));transcript.append(b);}
  $("json").textContent=r.details?JSON.stringify(r.details,null,2):"No extraction needed for this route.";
  $("events").textContent=JSON.stringify(r.events,null,2);
- renderSchedule(r.visits,r.waiting,source,[r.visit_id,...r.visits.filter(v=>v.status==="waitlist_booked").map(v=>v.id)]);
+ renderSchedule(r.visits,r.waiting,source,true);
 }
-function showBatch(results){$("batchLog").hidden=false;const list=$("batchRows");list.replaceChildren();for(const r of results){const row=el("div",undefined,"log-row");const d=el("div");d.append(el("strong",r.visit_id+" · "+labels[r.decision]),el("small",r.reason));row.append(d,el("span",r.pass?"Pass":"Review","badge "+(r.pass?"pass":"fail")));list.append(row)}}
-function busy(flag,action){state.busy=flag;for(const id of ["run","compare","batch","testAll","reset","preset","visit","reply","reviewer"]){$(id).disabled=flag;}for(const i of document.querySelectorAll('input[type="radio"]'))i.disabled=flag;if(!flag)updateReply();$("run").textContent=flag&&action==="single"?"Running simulation…":"Run simulation";$("batch").textContent=flag&&action==="batch"?"Running full day…":"Run full day";$("testAll").textContent=flag&&action==="tests"?"Running tests…":"Run all 8 tests";$("compare").textContent=flag&&action==="compare"?"Comparing actual runs…":"Compare baseline and Qwen";}
+function showBatch(results){$("batchLog").hidden=false;const list=$("batchRows");list.replaceChildren();for(const r of results){const row=el("div",undefined,"log-row");const d=el("div");d.append(el("strong",r.visit_id+" · "+labels[r.decision]),decisionBadge(r.decision),el("small",r.reason));row.append(d,el("span",r.pass?"PASS":"FAIL","badge "+(r.pass?"pass":"fail")));list.append(row)}}
+function busy(flag,action){state.busy=flag;for(const id of ["run","compare","batch","testAll","reset","preset","visit","reply","reviewer"]){$(id).disabled=flag;}for(const i of document.querySelectorAll('input[type="radio"]'))i.disabled=flag;if(!flag)updateReply();for(const b of $("caseList").querySelectorAll("button"))b.disabled=flag;$("run").textContent=flag&&action==="single"?"Running simulation…":"Run simulation";$("batch").textContent=flag&&action==="batch"?"Running full day…":"Run full day";$("testAll").textContent=flag&&action==="tests"?"Running tests…":"Run all 8 tests";$("compare").textContent=flag&&action==="compare"?"Comparing actual runs…":"Compare baseline and Qwen";}
 async function run(action){if(state.busy)return;state.last=null;busy(true,action);$("error").hidden=true;$("runStatus").textContent="Executing";try{
  const mode=selected("mode")||"baseline";
- const response=await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,mode,reviewer:$("reviewer").checked,preset:$("preset").value,visit_id:$("visit").value,choice:selected("choice")==="none"?null:selected("choice"),reply:["1","3"].includes(selected("choice"))?$("reply").value:""})});
+ const response=await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,mode,reviewer:$("reviewer").checked,preset:$("preset").value,visit_id:$("visit").value,choice:selected("choice")==="none"?null:selected("choice"),reply:$("reply").value})});
  const data=await response.json();if(!response.ok)throw new Error(data.error||"Request failed.");
  if(action==="compare"){resultView(data.result,"Qwen result of an independent two-engine comparison.");showComparison(data.comparison);$("batchLog").hidden=true;renderQueue(data.result,data.results);}
  else if(action==="tests"){for(const r of data.results)state.tests.set(r.case_id,r);renderCases();resultView(data.result,"Last independent test shown; each case starts fresh.");$("batchLog").hidden=true;}
  else if(action==="batch"){resultView(data.result,"Full-day simulation completed. 10 original calls processed.");showBatch(data.results);}
- else{resultView(data.result,(mode==="model"?"Local Qwen":"Deterministic baseline")+" · single scenario (fresh seed).");$("batchLog").hidden=true;}
+ else{resultView(data.result,(mode==="model"?"Local Qwen":"Deterministic baseline")+" · single scenario (fresh seed).");$("batchLog").hidden=true;
+    const preset=state.presets.find(p=>p.id===$("preset").value);
+    if(preset?.id.startsWith("0")&&data.result.expected===preset.expected){state.tests.set(preset.id,data.result);renderCases();}
+ }
  if(action!=="compare"){$("comparison").hidden=true;renderQueue(data.result,data.results);}
  }catch(e){$("runStatus").textContent="Error";$("error").hidden=false;$("error").textContent=e.message||"Could not run the simulation."}finally{busy(false,action)}}
 async function init(){
@@ -68,6 +93,7 @@ async function init(){
  }catch(e){$("error").hidden=false;$("error").textContent=e.message;$("run").disabled=true;$("batch").disabled=true;$("testAll").disabled=true;}
 }
 $("preset").addEventListener("change",e=>fillPreset(e.target.value));document.querySelectorAll('input[name="choice"]').forEach(i=>i.addEventListener("change",updateReply));
+$("reply").addEventListener("input",scenarioStatus);$("visit").addEventListener("change",scenarioStatus);document.querySelectorAll('input[name="mode"]').forEach(i=>i.addEventListener("change",scenarioStatus));
 $("run").onclick=()=>run("single");$("compare").onclick=()=>run("compare");$("batch").onclick=()=>run("batch");$("testAll").onclick=()=>run("tests");
 $("before").onclick=()=>setSnapshot("before");$("after").onclick=()=>setSnapshot("after");$("voicePlay").onclick=()=>state.voicePlaying?stopVoice():playVoice();
 $("reset").onclick=()=>{if(!state.seed)return;state.tests.clear();renderCases();clearOutcome();fillPreset(state.presets[0].id);renderSchedule(state.seed.visits,state.seed.waiting,"Starting bookings, before simulation.");$("batchLog").hidden=true;};
@@ -75,12 +101,13 @@ document.querySelectorAll(".rail nav a").forEach(a=>a.onclick=()=>{document.quer
 function fmtMs(ms){return Number.isFinite(ms)?(ms>=1000?(ms/1000).toFixed(2)+" s":ms<1?"<1 ms":ms.toFixed(1)+" ms"):"—";}
 function renderTimeline(r){
  const rows=$("timelineRows");rows.replaceChildren();$("timeline").hidden=false;$("totalTime").textContent="Total "+fmtMs(r.duration_ms);
- const nodeNames={calling:"Calling agent",detail:"Detail agent",decision:"Decision agent",human_handoff:"Human handoff",system_one_review:"System One review"};
+ const nodeNames={calling:"Calling agent",detail:"Detail agent",decision:"Decision agent",waitlist_offer:"Waitlist offer",human_handoff:"Human handoff",system_one_review:"System One review"};
  for(const ev of r.events){
   let description="";
   if(ev.node==="calling")description="Key "+(ev.choice??"no answer")+" · "+(ev.status||"recorded");
   if(ev.node==="detail")description=ev.error?"Extraction failed: "+ev.error:(ev.faq_id?"Approved FAQ "+ev.faq_id+" retrieved":"Structured customer details validated");
   if(ev.node==="decision")description=ev.reason||ev.action;
+  if(ev.node==="waitlist_offer")description=ev.customer_id+" · "+ev.technician+" · "+ev.slot+" reserved, awaiting confirmation";
   if(ev.node==="human_handoff")description=ev.reason;
   if(ev.node==="system_one_review")description=ev.status==="available"?"Advisory check complete; policy unchanged":("Advisory review "+ev.status);
   const row=el("div",undefined,"trace-row "+(ev.node==="human_handoff"?"warning-row":""));const center=el("div");center.append(el("b",nodeNames[ev.node]||ev.node),el("small",description||"Completed"));
@@ -138,20 +165,23 @@ function renderDiff(r){
 function setSnapshot(view){
  if(!state.seed)return;state.view=view;$("before").setAttribute("aria-pressed",String(view==="before"));$("after").setAttribute("aria-pressed",String(view==="after"));
  if(view==="before"||!state.last)renderSchedule(state.seed.visits,state.seed.waiting,"Before simulation · original ten mock visits.");
- else renderSchedule(state.last.visits,state.last.waiting,state.source,[state.last.visit_id,...state.last.visits.filter(v=>v.status==="waitlist_booked").map(v=>v.id)]);
+ else renderSchedule(state.last.visits,state.last.waiting,state.source,true);
 }
 function renderQueue(r,results){
- const held=r.visits.filter(v=>v.status==="held");const rows=$("queueRows");rows.replaceChildren();$("reviewQueue").hidden=held.length===0;$("queueCount").textContent=held.length;
- for(const v of held){const result=results.findLast?.(x=>x.visit_id===v.id&&x.human)||results.find(x=>x.visit_id===v.id&&x.human);const card=el("div",undefined,"queue-strip");card.append(el("b",v.id+" · "+v.technician+" · "+v.slot),el("small",result?.reason||"Held for manual review. No dispatch."))
- rows.append(card);}
+ const items=(results||[r]).filter(x=>x.human);const rows=$("queueRows");rows.replaceChildren();$("queueCount").textContent=items.length;
+ for(const item of items){
+  const v=item.visits.find(x=>x.id===item.visit_id);const p=state.presets.find(x=>x.id===item.case_id);
+  const card=el("article",undefined,"queue-strip");card.append(el("b",(p?p.name+" · ":"")+item.visit_id+(v?" · "+v.technician+" · "+v.slot:"")),decisionBadge("human"),el("small",item.reason));rows.append(card);
+ }
+ if(!items.length)rows.append(el("p","No cases awaiting review.","quiet"));
 }
 function showComparison(c){
  const grid=$("compareGrid");grid.replaceChildren();$("comparison").hidden=false;
  const agree=c.baseline.decision===c.model.decision;$("agreement").textContent=agree?"Same decision":"Different decisions";
  for(const [name,r,cls] of [["Deterministic baseline",c.baseline,""],["Local Qwen 3.5 · 2B",c.model,"model"]]){
-  const card=el("article",undefined,"compare-card "+cls);const top=el("div",undefined,"compare-top");top.append(el("h3",name),el("span",fmtMs(r.duration_ms),"time-pill"));card.append(top,el("strong",labels[r.decision]||r.decision),el("p",r.reason),el("pre",JSON.stringify(r.details||{},null,2)));grid.append(card);
+  const card=el("article",undefined,"compare-card "+cls);const top=el("div",undefined,"compare-top");top.append(el("h3",name),el("span",fmtMs(r.duration_ms),"time-pill"));card.append(top,decisionBadge(r.decision),el("strong",labels[r.decision]||r.decision),el("p",r.reason),el("pre",JSON.stringify(r.details||{},null,2)));grid.append(card);
  }
- $("comparison").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+ $("comparison").scrollIntoView({block:"start",behavior:motion()});
 }
 function stopVoice(reset=true){
  const player=$("voicePlayer");player.pause();if(reset&&Number.isFinite(player.duration))player.currentTime=0;state.voicePlaying=false;state.voiceClips=[];$("voicePlay").textContent="Play";$("voicePlay").setAttribute("aria-label","Play simulated voice call");$("voiceProgress").value=0;$("voiceStatus").textContent="Local recording · no phone calls";

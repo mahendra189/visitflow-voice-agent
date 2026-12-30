@@ -5,14 +5,14 @@
       "09:00",
       "WL-W01",
       "W01",
-      "waitlist_booked"
+      "pending_offer"
     ],
     [
       "T1",
       "11:00",
       "WL-W02",
       "W02",
-      "waitlist_booked"
+      "pending_offer"
     ],
     [
       "T1",
@@ -79,38 +79,6 @@
     ]
   ],
   "human_cases": [
-    {
-      "_id": "01_invalid",
-      "reason": "No valid confirmation; retain reservation pending human review."
-    },
-    {
-      "_id": "02_no_answer",
-      "reason": "No valid confirmation; retain reservation pending human review."
-    },
-    {
-      "_id": "03_contradiction",
-      "reason": "Confirmation conflicts with availability; clarify before changing booking."
-    },
-    {
-      "_id": "04_ambiguous",
-      "reason": "Missing or ambiguous issue, landmark or time; clarify."
-    },
-    {
-      "_id": "05_full",
-      "reason": "Requested time is full; preserve existing booking pending human review."
-    },
-    {
-      "_id": "06_urgent",
-      "reason": "Potential safety issue; urgent human handoff, no autonomous dispatch."
-    },
-    {
-      "_id": "07_unknown_price",
-      "reason": "Question not covered by approved FAQ; no invented price."
-    },
-    {
-      "_id": "08_optout",
-      "reason": "Opt-out recorded; stop automated calls and ask a human to resolve visit."
-    },
     {
       "_id": "batch_03",
       "reason": "No valid confirmation; retain reservation pending human review."
